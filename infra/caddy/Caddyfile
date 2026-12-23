@@ -1,0 +1,21 @@
+{
+	# Certificates are installed on the host by `make trust`, not by the container.
+	skip_install_trust
+	auto_https disable_redirects
+	servers {
+		# HTTP/3 uses UDP, which we do not publish.
+		protocols h1 h2
+	}
+}
+
+# The only public door of the application.
+https://localhost:8443 {
+	# Signed by Caddy's own local certificate authority, kept in the caddy_data volume.
+	tls internal
+	import routes.caddy
+}
+
+# Used only by Docker's health check. This port is not published.
+http://:8080 {
+	respond /healthz 200
+}

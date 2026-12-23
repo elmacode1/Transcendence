@@ -1,0 +1,121 @@
+# Development environment. `make prod` adds compose.prod.yaml on top.
+name: feedme
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?missing in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?missing in .env}
+    volumes:
+      # Since version 18 the volume goes here, not in /var/lib/postgresql/data.
+      - db_data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      # -h 127.0.0.1: ignore the temporary server used during the first start.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+      start_interval: 1s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: development
+    init: true
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SESSION_SECRET: ${SESSION_SECRET:?missing in .env}
+      PUBLIC_URL: ${PUBLIC_URL:?missing in .env}
+      UPLOAD_DIR: /app/uploads
+      FORTYTWO_CLIENT_ID: ${FORTYTWO_CLIENT_ID:-}
+      FORTYTWO_CLIENT_SECRET: ${FORTYTWO_CLIENT_SECRET:-}
+    volumes:
+      # Only source folders are shared with the host. node_modules stays inside the
+      # image, because sharp and bcrypt need Linux binaries.
+      - ./shared/src:/app/shared/src:ro
+      - ./backend/src:/app/backend/src:ro
+      - ./backend/prisma:/app/backend/prisma
+      - uploads:/app/uploads
+    networks: [internal]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:3000/api/health").then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: development
+    init: true
+    volumes:
+      - ./shared/src:/app/shared/src:ro
+      - ./frontend/src:/app/frontend/src:ro
+      - ./frontend/public:/app/frontend/public:ro
+      - ./frontend/index.html:/app/frontend/index.html:ro
+    networks: [internal]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:5173/").then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    ports:
+      # The only published port, reachable from this computer only.
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./infra/caddy/routes.caddy:/etc/caddy/routes.caddy:ro
+      - ./infra/caddy/frontend.dev.caddy:/etc/caddy/frontend.caddy:ro
+      # Keeps the certificate authority, so `make trust` is needed only once.
+      - caddy_data:/data
+    networks: [internal]
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+      start_interval: 1s
+    restart: unless-stopped
+
+networks:
+  internal:
+
+volumes:
+  db_data:
+  uploads:
+  caddy_data:

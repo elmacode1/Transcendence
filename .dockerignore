@@ -1,0 +1,17 @@
+# Allow-list: ignore everything, then add back what the images need.
+# A new secret or a large folder can never slip into an image by accident.
+*
+!package.json
+!package-lock.json
+!.npmrc
+!tsconfig.base.json
+!shared
+!backend
+!frontend
+!infra/caddy
+
+**/node_modules
+**/dist
+**/generated
+**/.env*
+**/.DS_Store

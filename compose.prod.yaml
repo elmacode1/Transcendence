@@ -1,0 +1,27 @@
+# Built version of the app, used on top of compose.yaml by `make prod`.
+# It keeps the same database, uploads and certificate as development.
+services:
+  backend:
+    build:
+      target: production
+    image: feedme-backend-prod
+    environment:
+      NODE_ENV: production
+    volumes: !override
+      - uploads:/app/uploads
+
+  # Not started: Caddy serves the built files.
+  frontend:
+    profiles: [development]
+
+  caddy:
+    image: feedme-caddy-prod
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: production
+    volumes: !override
+      - caddy_data:/data
+    depends_on: !override
+      backend:
+        condition: service_healthy

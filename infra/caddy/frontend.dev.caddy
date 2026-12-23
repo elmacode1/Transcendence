@@ -1,0 +1,2 @@
+# Vite's development server, including its hot reload WebSocket.
+reverse_proxy frontend:5173
