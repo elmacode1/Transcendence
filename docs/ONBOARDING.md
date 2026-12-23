@@ -126,4 +126,4 @@ After a `git pull`, run `make`.
 
 **The certificate warning is back**: run `make trust` again and fully quit the browser.
 
-**`npm audit` reports problems**: do not run `npm audit fix --force`. It installs Prisma 8, which the team decided not to use. See [ARCHITECTURE.md](ARCHITECTURE.md#known-limits).
+**`npm audit` reports problems**: tell the Platform Dev. Do not run `npm audit fix --force`: it may install Prisma 8, which the team decided not to use.

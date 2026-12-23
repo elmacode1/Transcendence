@@ -36,6 +36,8 @@ jobs:
       - name: Start the development environment
         run: make
       - run: make smoke
+      - name: Test hot reload and migrations
+        run: ./scripts/ci-dev-test.sh
       - name: Start the production build
         run: make prod
       - run: make smoke

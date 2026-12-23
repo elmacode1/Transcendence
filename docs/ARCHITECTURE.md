@@ -70,6 +70,8 @@ Traps found while preparing the environment:
 - **Search:** the PostgreSQL extension `unaccent` handles French accents but leaves Arabic vowel marks in place.
 - **Errors:** Express shows error details in development. The error handler from the sign-off (bug 4) is still to be written.
 
-## Known limits
+## Patched dependencies
 
-`npm audit` reports four "high" alerts. All come from `effect` and `mysql2`, two libraries inside the Prisma command-line tool. We do not use MySQL, and no user input reaches that tool. The automatic fix would install Prisma 8, so we wait for a Prisma 7 update.
+Prisma 7.10.1 asks for versions of `effect` and `mysql2` that have known security problems. `overrides` in the root `package.json` replaces them with fixed versions. `npm ls` therefore calls them "invalid", which is expected. Remove the overrides when a newer Prisma 7 no longer needs them.
+
+`allowScripts` lists the only two packages allowed to run a script during installation.
