@@ -1,0 +1,16 @@
+{
+  "language": "Langue",
+  "status": {
+    "api": { "loading": "Connexion à l’API…", "up": "API connectée", "down": "API injoignable" },
+    "database": {
+      "loading": "Vérification de la base de données…",
+      "up": "Base de données connectée",
+      "down": "Base de données injoignable"
+    },
+    "realtime": {
+      "loading": "Connexion en temps réel…",
+      "up": "Temps réel connecté",
+      "down": "Temps réel injoignable"
+    }
+  }
+}
