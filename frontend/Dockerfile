@@ -6,7 +6,8 @@ COPY package.json package-lock.json .npmrc tsconfig.base.json ./
 COPY shared/package.json shared/
 COPY backend/package.json backend/
 COPY frontend/package.json frontend/
-RUN npm ci --workspace=@feedme/frontend --workspace=@feedme/shared \
+# The cache keeps downloads between builds: less network, faster rebuilds.
+RUN --mount=type=cache,target=/root/.npm npm ci --workspace=@feedme/frontend --workspace=@feedme/shared \
   && mkdir -p node_modules/.vite frontend/node_modules \
   && chown node:node node_modules/.vite frontend/node_modules
 COPY shared shared

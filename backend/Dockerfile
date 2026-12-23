@@ -18,7 +18,8 @@ RUN mkdir -p uploads backend/generated && chown node:node uploads backend/genera
 
 FROM base AS development
 ENV NODE_ENV=development
-RUN npm ci --workspace=@feedme/backend --workspace=@feedme/shared \
+# The cache keeps downloads between builds: less network, faster rebuilds.
+RUN --mount=type=cache,target=/root/.npm npm ci --workspace=@feedme/backend --workspace=@feedme/shared \
   && chown -R node:node backend/generated
 COPY shared shared
 COPY backend backend
@@ -28,7 +29,7 @@ CMD ["sh", "-c", "npx prisma generate && npx prisma migrate deploy && exec node 
 
 FROM base AS production
 ENV NODE_ENV=production
-RUN npm ci --omit=dev --workspace=@feedme/backend --workspace=@feedme/shared
+RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --workspace=@feedme/backend --workspace=@feedme/shared
 COPY shared shared
 COPY backend backend
 WORKDIR /app/backend

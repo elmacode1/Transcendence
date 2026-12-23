@@ -114,6 +114,8 @@ After a `git pull`, run `make`.
 
 **`Startup failed`**: run `make logs s=backend`. The last lines usually name the cause.
 
+**`ECONNRESET`, `ETIMEDOUT` or `network aborted`**: the download was interrupted. Run `make` again: finished downloads are kept.
+
 **`port is already allocated`**: another program uses port 8443. Find it with `lsof -i :8443`.
 
 **`password authentication failed` or `P1000`**: your `.env` changed after the database was created, and PostgreSQL keeps its first password. Put the old password back, or run `make fclean` and `make` if you can lose your local data.

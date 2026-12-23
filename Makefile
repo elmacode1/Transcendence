@@ -2,13 +2,14 @@
 DEV  := docker compose
 PROD := docker compose -f compose.yaml -f compose.prod.yaml
 UP   := up --detach --wait --wait-timeout 180
+FAILED = { echo "Startup failed. Read the error above, or run 'make logs'. After a network error, run the command again."; exit 1; }
 
 .DEFAULT_GOAL := all
 .PHONY: all up down build re prod logs ps trust smoke check migrate db clean fclean help
 
 all: .check-docker ## Build and start the application
 	@./scripts/setup-env.sh
-	@$(DEV) $(UP) --build || { echo "Startup failed. Run 'make logs' to see why."; exit 1; }
+	@$(DEV) $(UP) --build || $(FAILED)
 	@echo "FeedMe is ready: https://localhost:8443"
 
 up: .check-docker ## Start the containers without rebuilding
@@ -26,7 +27,7 @@ re: down all ## Rebuild and restart (data is kept)
 
 prod: .check-docker down ## Start the built version, as for the evaluation
 	@./scripts/setup-env.sh
-	@$(PROD) $(UP) --build || { echo "Startup failed. Run 'make logs' to see why."; exit 1; }
+	@$(PROD) $(UP) --build || $(FAILED)
 	@echo "FeedMe (production build) is ready: https://localhost:8443"
 
 logs: ## Follow the logs (one service: make logs s=backend)
