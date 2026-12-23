@@ -1,3 +1,5 @@
+// Connection settings only. The Backend Lead adds the models here.
+
 generator client {
   provider            = "prisma-client"
   output              = "../generated/prisma"
@@ -7,15 +9,4 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-}
-
-/// Login sessions, read and written by connect-pg-simple (not by our code).
-/// It is declared here so that Prisma migrations know the table exists.
-model Session {
-  sid    String   @id @db.VarChar
-  sess   Json     @db.Json
-  expire DateTime @db.Timestamp(6)
-
-  @@index([expire])
-  @@map("session")
 }

@@ -8,7 +8,7 @@ _This project has been created as part of the 42 curriculum by &lt;login1&gt;, &
 
 FeedMe is a recipe-sharing web application. Users publish recipes with photos and PDFs, search them, like and comment live, add friends and chat, in English, French or Arabic.
 
-The repository currently contains the technical foundation only.
+The repository currently contains the development environment only: no feature is implemented yet.
 
 ## Instructions
 
@@ -35,7 +35,7 @@ New to the project? Follow [docs/ONBOARDING.md](docs/ONBOARDING.md).
 | Frontend       | React, TypeScript, Vite, Mantine, react-i18next               |
 | Backend        | Node.js 24, Express 5, TypeScript, Socket.IO, express-session |
 | Validation     | Zod, shared by both sides                                     |
-| Database       | PostgreSQL 18 with Prisma 7                                   |
+| Database       | PostgreSQL 18; Prisma 7 prepared, to be confirmed by the team |
 | Infrastructure | Docker Compose, Caddy, GitHub Actions                         |
 
 The reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -50,7 +50,7 @@ The reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Database schema
 
-**TODO:** tables, relations, key fields and types. Today there is one table, `session`, for login sessions.
+**TODO:** tables, relations, key fields and types.
 
 ## Features list
 
@@ -70,4 +70,4 @@ The reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Use of AI
 
-- **Development environment:** Claude wrote and tested the first version of the workspaces, Docker, Caddy, Makefile, CI, application skeleton and documentation, following the team's architecture decisions.
+- **Development environment:** Claude wrote and tested the first version of the workspaces, Docker, Caddy, Makefile, CI, connection test and setup guides, following the team's architecture decisions.

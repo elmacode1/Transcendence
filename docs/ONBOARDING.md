@@ -40,7 +40,7 @@ You need to do it again only after `make fclean`, which creates a new certificat
 
 ## 5. Check that everything works
 
-Open <https://localhost:8443>. You should see three green badges: **API connected**, **Database connected** and **Real-time connected**. From the terminal:
+Open <https://localhost:8443>. You should see **API connected**, **Database connected** and **Real-time connected**. From the terminal:
 
 ```bash
 make smoke
@@ -52,14 +52,16 @@ Every line must start with `ok`.
 
 Save a file and the change appears by itself: the browser updates, or the backend restarts.
 
-| I want to add               | Where                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| An API route                | `backend/src/modules/<feature>/`, then register it in `app.ts`                 |
-| A page or component         | `frontend/src/features/<feature>/`                                             |
-| A text on the screen        | `frontend/src/i18n/locales/`: `en.json`, `fr.json`, `ar.json`                  |
-| A validation schema or type | `shared/src/<feature>.ts`, then export it in `index.ts`                        |
-| A real-time event           | Its type in `shared/src/socket-events.ts`, its code in `backend/src/realtime/` |
-| A table                     | `backend/prisma/schema.prisma`, then `make migrate`                            |
+| Your work               | Where                                                          |
+| ----------------------- | -------------------------------------------------------------- |
+| Backend                 | `backend/src/`, one folder per feature: `modules/<feature>/`   |
+| Frontend                | `frontend/src/`, one folder per feature: `features/<feature>/` |
+| Code used by both sides | `shared/src/<feature>.ts`, exported in `index.ts`              |
+| Database models         | `backend/prisma/schema.prisma`, then `make migrate`            |
+
+The app is almost empty on purpose. `frontend/src/ConnectionTest.tsx` is a temporary page: the UI Lead replaces it. Keep the `/api/health` route, because Docker uses it.
+
+These libraries from our plan are already installed but not used yet: Mantine, react-i18next, express-session, connect-pg-simple and Prisma. Add the others (React Router, bcrypt, sharp…) when you need them.
 
 Relative imports include the extension: `import { env } from "./env.ts"`. Node runs our TypeScript files directly and needs the exact file name.
 
@@ -69,7 +71,7 @@ Before opening a pull request:
 
 ```bash
 make check
-make test
+make smoke
 ```
 
 `npm run format` fixes formatting errors.
@@ -120,10 +122,8 @@ After a `git pull`, run `make`.
 
 **`Cannot find module '../../generated/prisma/client.ts'` in the editor**: run `npm ci`.
 
-**Changes do not appear**: only `src/`, `test/`, `public/`, `index.html` and `prisma/` update live. After changing another file, run `make`. After changing the Caddy files, run `docker compose restart caddy`.
+**Changes do not appear**: only `src/`, `public/`, `index.html` and `prisma/` update live. After changing another file, run `make`. After changing the Caddy files, run `docker compose restart caddy`.
 
 **The certificate warning is back**: run `make trust` again and fully quit the browser.
-
-**Login does not remember me**: use `https://localhost:8443`, not another address. The cookie is sent over HTTPS only.
 
 **`npm audit` reports problems**: do not run `npm audit fix --force`. It installs Prisma 8, which the team decided not to use. See [ARCHITECTURE.md](ARCHITECTURE.md#known-limits).

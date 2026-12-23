@@ -25,7 +25,6 @@ get() { curl -sS --max-time 10 --cacert "$cert" "$@" 2>&1; }
 check "HTTPS serves the React page" '<div id="root">' "$(get $url/)"
 check "API answers through Caddy" '"status":"ok"' "$(get $url/api/health)"
 check "Backend reaches PostgreSQL" '"database":"up"' "$(get $url/api/health)"
-check "Unknown API route returns a JSON error" '"code":"NOT_FOUND"' "$(get $url/api/unknown)"
 check "Socket.IO answers through Caddy" '"sid"' "$(get "$url/socket.io/?EIO=4&transport=polling")"
 # The connection stays open after the upgrade, so curl always stops on its timeout.
 check "WebSocket upgrade works" " 101 " "$(curl -s -i --http1.1 --max-time 2 --cacert "$cert" \

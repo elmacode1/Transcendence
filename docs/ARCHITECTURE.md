@@ -38,22 +38,7 @@ The subject requires HTTPS for every connection to the backend from outside, and
 
 One address for everything also means no CORS configuration, and one cookie for the pages, the API and Socket.IO.
 
-## Sessions
-
-The browser stores only a signed random identifier; the session itself is in the PostgreSQL table `session`.
-
-| Setting           | Protects against                                        |
-| ----------------- | ------------------------------------------------------- |
-| `httpOnly`        | A malicious script reading the cookie                   |
-| `secure`          | The cookie travelling without encryption                |
-| `sameSite: "lax"` | Another site sending requests in the user's name (CSRF) |
-| `SESSION_SECRET`  | A forged identifier: the signature would be wrong       |
-
-Express receives plain HTTP from Caddy. `trust proxy` makes it believe the `X-Forwarded-Proto: https` header, without which the secure cookie would never be sent.
-
-express-session sends the headers before it has finished saving. After a login that redirects, call `req.session.save()` and redirect in its callback; otherwise the next page may load before the session exists.
-
-Socket.IO uses the same middleware, so it knows the logged-in user too.
+Express receives plain HTTP from Caddy. `trust proxy` in `server.ts` makes it believe the `X-Forwarded-Proto: https` header. Without it, secure session cookies would never be sent.
 
 ## Environment variables
 
@@ -67,17 +52,23 @@ One lockfile for three packages. `@feedme/shared` is a link to the `shared/` fol
 
 ## CI
 
-On each pull request, GitHub runs two jobs: format, lint and types; then the same `make`, `make smoke`, `make test` and `make prod` as on your computer.
+On each pull request, GitHub runs two jobs: format, lint and types; then the same `make`, `make smoke` and `make prod` as on your computer.
 
 ## Decisions
 
-| Choice              | Reason                                                                                                                                                                           |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Prisma 7.10.1       | Worked within the one-hour limit of spike S2, including French and Arabic search (`backend/test/orm-spike.test.ts`). **To be confirmed by the Backend and Realtime developers.** |
-| TypeScript 6.0.3    | `typescript-eslint` does not support version 7 yet                                                                                                                               |
-| `session` in Prisma | connect-pg-simple owns the table, but Prisma must know it, or it would offer to reset the database                                                                               |
+| Choice           | Reason                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prisma 7.10.1    | The sign-off asks to pin version 7. Only the tool is prepared: no model, no migration. **The Backend and Realtime developers decide after spike S2.** |
+| TypeScript 6.0.3 | `typescript-eslint` does not support version 7 yet                                                                                                    |
 
-Search needs two things in a future migration: `CREATE EXTENSION unaccent` for French accents, and removal of Arabic vowel marks, which `unaccent` leaves in place.
+## Notes for the Backend Lead
+
+Traps found while preparing the environment:
+
+- **Session table:** if connect-pg-simple creates it by itself, `prisma migrate dev` sees an unknown table and offers to reset the database. Declare it in `schema.prisma` instead.
+- **Login redirect:** express-session sends the headers before it has finished saving. Call `req.session.save()` and redirect in its callback.
+- **Search:** the PostgreSQL extension `unaccent` handles French accents but leaves Arabic vowel marks in place.
+- **Errors:** Express shows error details in development. The error handler from the sign-off (bug 4) is still to be written.
 
 ## Known limits
 

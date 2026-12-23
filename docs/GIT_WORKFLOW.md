@@ -58,8 +58,8 @@ Tell the team before adding a library. Versions are pinned exactly, automaticall
 | Files                                                                         | Talk to      |
 | ----------------------------------------------------------------------------- | ------------ |
 | `compose*.yaml`, Dockerfiles, `infra/`, `Makefile`, `scripts/`, `.github/`    | Platform Dev |
-| `backend/prisma/`, `backend/src/config/`, `backend/src/app.ts` settings       | Backend Lead |
-| `frontend/src/app/theme.ts`, `frontend/src/i18n/index.ts`                     | UI Lead      |
+| `backend/prisma/`, `backend/src/config/`, `backend/src/server.ts`             | Backend Lead |
+| `frontend/src/main.tsx`                                                       | UI Lead      |
 | Root `package.json`, `tsconfig.base.json`, `eslint.config.js`, `.env.example` | Everyone     |
 
 ## GitHub settings (repository owner, once)

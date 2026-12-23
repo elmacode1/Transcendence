@@ -4,7 +4,7 @@ PROD := docker compose -f compose.yaml -f compose.prod.yaml
 UP   := up --detach --wait --wait-timeout 180
 
 .DEFAULT_GOAL := all
-.PHONY: all up down build re prod logs ps trust smoke test check migrate db clean fclean help
+.PHONY: all up down build re prod logs ps trust smoke check migrate db clean fclean help
 
 all: .check-docker ## Build and start the application
 	@./scripts/setup-env.sh
@@ -40,9 +40,6 @@ trust: ## Trust the local HTTPS certificate (once per computer)
 
 smoke: ## Check that the running services can reach each other
 	@./scripts/smoke-test.sh
-
-test: ## Run the backend tests in the running container
-	@$(DEV) exec backend npm test
 
 check: ## Check formatting, lint and types (needs `npm ci` on your computer)
 	@npm run check

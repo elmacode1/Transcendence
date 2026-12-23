@@ -42,7 +42,6 @@ services:
       # image, because sharp and bcrypt need Linux binaries.
       - ./shared/src:/app/shared/src:ro
       - ./backend/src:/app/backend/src:ro
-      - ./backend/test:/app/backend/test:ro
       - ./backend/prisma:/app/backend/prisma
       - uploads:/app/uploads
     networks: [internal]

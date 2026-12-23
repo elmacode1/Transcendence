@@ -36,7 +36,6 @@ jobs:
       - name: Start the development environment
         run: make
       - run: make smoke
-      - run: make test
       - name: Start the production build
         run: make prod
       - run: make smoke
