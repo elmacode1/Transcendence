@@ -51,6 +51,8 @@ The browser stores only a signed random identifier; the session itself is in the
 
 Express receives plain HTTP from Caddy. `trust proxy` makes it believe the `X-Forwarded-Proto: https` header, without which the secure cookie would never be sent.
 
+express-session sends the headers before it has finished saving. After a login that redirects, call `req.session.save()` and redirect in its callback; otherwise the next page may load before the session exists.
+
 Socket.IO uses the same middleware, so it knows the logged-in user too.
 
 ## Environment variables

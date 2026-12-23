@@ -33,6 +33,9 @@ test("the session cookie is protected and remembered in PostgreSQL", async () =>
   assert.match(cookie, /Secure/);
   assert.match(cookie, /SameSite=Lax/);
 
+  // The headers arrive before the session is saved; the end of the body comes after.
+  await first.text();
+
   const value = cookie.split(";")[0] ?? "";
   const second = await fetch(url, { headers: { ...behindCaddy, Cookie: value } });
   assert.deepEqual(await second.json(), { visits: 2 });
