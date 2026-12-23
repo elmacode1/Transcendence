@@ -1,0 +1,19 @@
+header {
+	X-Content-Type-Options nosniff
+	-Server
+}
+
+# reverse_proxy handles WebSocket upgrades by itself and tells the backend that
+# the browser used HTTPS (X-Forwarded-Proto).
+handle /api/* {
+	reverse_proxy backend:3000
+}
+
+handle /socket.io/* {
+	reverse_proxy backend:3000
+}
+
+# Everything else is the React app. This file differs between dev and prod.
+handle {
+	import frontend.caddy
+}

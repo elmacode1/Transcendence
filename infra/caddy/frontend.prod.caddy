@@ -1,0 +1,5 @@
+root * /srv
+encode
+# Unknown paths return index.html, so React Router can handle them.
+try_files {path} /index.html
+file_server
