@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and generated files
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local machine files
+.DS_Store
+.idea/
+.vscode/
+
+# Prisma client (generated from backend/prisma/schema.prisma)
+/backend/generated/
+
+# Local HTTPS certificate exported by `make trust`
+/.certs/
