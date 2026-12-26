@@ -11,7 +11,66 @@
     "languageLabel": "اختر اللغة",
     "shareRecipe": "+ شارك وصفة",
     "switchToLight": "التبديل إلى الوضع الفاتح",
-    "switchToDark": "التبديل إلى الوضع الداكن"
+    "switchToDark": "التبديل إلى الوضع الداكن",
+    "logIn": "دخول",
+    "accountMenu": "قائمة الحساب",
+    "profile": "الملف الشخصي",
+    "logOut": "تسجيل الخروج"
+  },
+  "profileModal": {
+    "title": "ملفك الشخصي",
+    "badge": "قادم في المرحلة 3",
+    "description": "سيصل ملف الطاهي الكامل والوصفات المحفوظة وصورة الحساب وقائمة الأصدقاء في المرحلة الثالثة.",
+    "close": "إغلاق"
+  },
+  "auth": {
+    "orDivider": "أو",
+    "continueWith42": "المتابعة باستخدام 42",
+    "togglePasswordVisibility": "إظهار أو إخفاء كلمة المرور",
+    "fields": {
+      "usernameLabel": "اسم المستخدم",
+      "usernamePlaceholder": "chef_amira",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "passwordHint": "8 أحرف على الأقل تتضمن حرفاً ورقماً",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور"
+    },
+    "login": {
+      "title": "مرحباً بعودتك",
+      "subtitle": "سجّل الدخول لحفظ وصفاتك المفضلة وإضافة الملاحظات ومشاركة أطباقك.",
+      "sharePrompt": "سجّل الدخول لمشاركة وصفاتك مع مجتمع FeedMe.",
+      "submit": "تسجيل الدخول",
+      "noAccount": "جديد على FeedMe؟",
+      "switchToRegister": "إنشاء حساب"
+    },
+    "register": {
+      "title": "انضم إلى المطبخ",
+      "subtitle": "أنشئ حسابك على FeedMe لنشر وصفاتك والتواصل مع محبي الطبخ المنزلي.",
+      "submit": "إنشاء حساب",
+      "hasAccount": "لديك حساب بالفعل؟",
+      "switchToLogin": "تسجيل الدخول"
+    },
+    "validation": {
+      "usernameMin": "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.",
+      "usernameMax": "يجب ألا يتجاوز اسم المستخدم 20 حرفاً.",
+      "usernamePattern": "استخدم الأحرف والأرقام والشرطة السفلية فقط.",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+      "passwordRequired": "كلمة المرور مطلوبة.",
+      "passwordMin": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+      "passwordLetter": "يجب أن تحتوي كلمة المرور على حرف واحد على الأقل.",
+      "passwordNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل.",
+      "confirmPasswordRequired": "يرجى تأكيد كلمة المرور.",
+      "confirmPasswordMatch": "كلمتا المرور غير متطابقتين."
+    },
+    "errors": {
+      "loginFailed": "تعذّر تسجيل الدخول. يرجى التحقق من بياناتك والمحاولة مجدداً.",
+      "registerFailed": "تعذّر إنشاء حسابك حالياً. يرجى المحاولة مجدداً.",
+      "oauth42Failed": "لم تكتمل عملية تسجيل الدخول عبر 42. يرجى المحاولة مجدداً."
+    }
   },
   "shareModal": {
     "title": "مشاركة وصفة",

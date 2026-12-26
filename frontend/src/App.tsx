@@ -2,11 +2,14 @@ import {
   ActionIcon,
   Anchor,
   AppShell,
+  Avatar,
   Badge,
   Box,
   Button,
   Container,
   Group,
+  Indicator,
+  Menu,
   Modal,
   Stack,
   Text,
@@ -18,20 +21,29 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiHealthBadge } from "./components/ApiHealthBadge.tsx";
+import { AuthProvider, useAuth } from "./context/AuthContext.tsx";
 import { MOCK_RECIPES } from "./data/mockRecipes.ts";
 import { SUPPORTED_LANGUAGES, isRtlLanguage } from "./i18n.ts";
 import type { SupportedLanguage } from "./i18n.ts";
 import { HomePage } from "./pages/HomePage.tsx";
+import { LoginPage } from "./pages/LoginPage.tsx";
 import { PrivacyPage } from "./pages/PrivacyPage.tsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.tsx";
+import { RegisterPage } from "./pages/RegisterPage.tsx";
 import { TermsPage } from "./pages/TermsPage.tsx";
 
-type Page = "home" | "recipe" | "privacy" | "terms";
+type Page = "home" | "recipe" | "privacy" | "terms" | "login" | "register";
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: "EN",
   fr: "FR",
   ar: "AR",
+};
+
+const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
+  en: "English",
+  fr: "Français",
+  ar: "العربية",
 };
 
 function BrandIcon() {
@@ -118,18 +130,68 @@ function MoonIcon() {
   );
 }
 
+function UserIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M20 21a8 8 0 0 0-16 0" />
+    </svg>
+  );
+}
+
+function LogoutIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" x2="9" y1="12" y2="12" />
+    </svg>
+  );
+}
+
 function toSupportedLanguage(language: string): SupportedLanguage {
   return SUPPORTED_LANGUAGES.find((item) => item === language) ?? "en";
 }
 
-export function App() {
+function getUserInitials(displayName: string): string {
+  const words = displayName.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "FM";
+  const first = words[0]?.charAt(0) ?? "";
+  const second = words.length > 1 ? (words[words.length - 1]?.charAt(0) ?? "") : "";
+  return `${first}${second}`.toUpperCase();
+}
+
+function AppContent() {
   const { t, i18n } = useTranslation();
   const { setDirection } = useDirection();
   const { setColorScheme } = useMantineColorScheme();
   const computedColorScheme = useComputedColorScheme("dark");
+  const { user, logout } = useAuth();
   const [page, setPage] = useState<Page>("home");
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [loginSharePrompt, setLoginSharePrompt] = useState(false);
   const [likedRecipeIds, setLikedRecipeIds] = useState<ReadonlySet<string>>(() => new Set());
 
   const activeLanguage = toSupportedLanguage(i18n.language);
@@ -156,12 +218,40 @@ export function App() {
 
   function handleGoHome() {
     setSelectedRecipeId(null);
+    setLoginSharePrompt(false);
     setPage("home");
   }
 
   function handleSelectRecipe(recipeId: string) {
     setSelectedRecipeId(recipeId);
+    setLoginSharePrompt(false);
     setPage("recipe");
+  }
+
+  function handleOpenLogin(fromShare = false) {
+    setSelectedRecipeId(null);
+    setLoginSharePrompt(fromShare);
+    setPage("login");
+  }
+
+  function handleOpenRegister() {
+    setSelectedRecipeId(null);
+    setLoginSharePrompt(false);
+    setPage("register");
+  }
+
+  function handleShareClick() {
+    if (!user) {
+      handleOpenLogin(true);
+      return;
+    }
+    setShareModalOpen(true);
+  }
+
+  async function handleLogout() {
+    await logout();
+    setProfileModalOpen(false);
+    setShareModalOpen(false);
   }
 
   function handleToggleLike(recipeId: string) {
@@ -182,7 +272,7 @@ export function App() {
         <AppShell.Header
           style={{
             backgroundColor: "var(--bistro-surface)",
-            borderBottom: "var(--bistro-header-border)",
+            borderBlockEnd: "var(--bistro-header-border)",
           }}
         >
           <Container
@@ -223,12 +313,7 @@ export function App() {
             </Group>
 
             <Group gap={6} wrap="nowrap">
-              <Button
-                size="xs"
-                variant="filled"
-                visibleFrom="sm"
-                onClick={() => setShareModalOpen(true)}
-              >
+              <Button size="xs" variant="filled" visibleFrom="sm" onClick={handleShareClick}>
                 {t("nav.shareRecipe")}
               </Button>
 
@@ -239,7 +324,7 @@ export function App() {
                 radius="xl"
                 hiddenFrom="sm"
                 aria-label={t("shareModal.title")}
-                onClick={() => setShareModalOpen(true)}
+                onClick={handleShareClick}
               >
                 <PlusIcon />
               </ActionIcon>
@@ -254,7 +339,13 @@ export function App() {
                 {isDark ? <SunIcon /> : <MoonIcon />}
               </ActionIcon>
 
-              <Group gap={2} wrap="nowrap" role="group" aria-label={t("nav.languageLabel")}>
+              <Group
+                gap={2}
+                wrap="nowrap"
+                visibleFrom="sm"
+                role="group"
+                aria-label={t("nav.languageLabel")}
+              >
                 {SUPPORTED_LANGUAGES.map((lang) => {
                   const isActive = activeLanguage === lang;
                   return (
@@ -270,6 +361,121 @@ export function App() {
                   );
                 })}
               </Group>
+
+              <Menu position="bottom-end" width={150}>
+                <Menu.Target>
+                  <Button
+                    size="compact-sm"
+                    variant="default"
+                    hiddenFrom="sm"
+                    px="xs"
+                    aria-label={t("nav.languageLabel")}
+                  >
+                    {LANGUAGE_LABELS[activeLanguage]}
+                  </Button>
+                </Menu.Target>
+                <Menu.Dropdown>
+                  {SUPPORTED_LANGUAGES.map((lang) => {
+                    const isActive = activeLanguage === lang;
+                    return (
+                      <Menu.Item
+                        key={lang}
+                        fw={isActive ? 700 : 400}
+                        c={isActive ? "honey" : undefined}
+                        onClick={() => handleLanguageChange(lang)}
+                      >
+                        <Group justify="space-between" gap="xs" wrap="nowrap">
+                          <span>{LANGUAGE_NAMES[lang]}</span>
+                          <Text component="span" size="xs" c={isActive ? "honey" : "dimmed"}>
+                            {LANGUAGE_LABELS[lang]}
+                          </Text>
+                        </Group>
+                      </Menu.Item>
+                    );
+                  })}
+                </Menu.Dropdown>
+              </Menu>
+
+              {user ? (
+                <Menu position="bottom-end" width={220}>
+                  <Menu.Target>
+                    <UnstyledButton
+                      aria-label={t("nav.accountMenu")}
+                      style={{
+                        borderRadius: "9999px",
+                        display: "flex",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Indicator
+                        color="sage"
+                        size={9}
+                        offset={3}
+                        position="bottom-end"
+                        withBorder
+                        disabled={!user.isOnline}
+                      >
+                        <Avatar
+                          src={user.avatarUrl}
+                          alt={user.displayName}
+                          size={32}
+                          radius="xl"
+                          color="honey"
+                        >
+                          {getUserInitials(user.displayName)}
+                        </Avatar>
+                      </Indicator>
+                    </UnstyledButton>
+                  </Menu.Target>
+
+                  <Menu.Dropdown>
+                    <Box style={{ paddingInline: "0.75rem", paddingBlock: "0.5rem" }}>
+                      <Text size="sm" fw={600} truncate>
+                        {user.displayName}
+                      </Text>
+                      <Text size="xs" c="dimmed" truncate>
+                        @{user.username}
+                      </Text>
+                    </Box>
+
+                    <Menu.Divider />
+
+                    <Menu.Item leftSection={<UserIcon />} onClick={() => setProfileModalOpen(true)}>
+                      {t("nav.profile")}
+                    </Menu.Item>
+
+                    <Menu.Item
+                      color="red"
+                      leftSection={<LogoutIcon />}
+                      onClick={() => void handleLogout()}
+                    >
+                      {t("nav.logOut")}
+                    </Menu.Item>
+                  </Menu.Dropdown>
+                </Menu>
+              ) : (
+                <>
+                  <Button
+                    size="xs"
+                    variant={page === "login" || page === "register" ? "light" : "default"}
+                    visibleFrom="sm"
+                    onClick={() => handleOpenLogin(false)}
+                  >
+                    {t("nav.logIn")}
+                  </Button>
+
+                  <ActionIcon
+                    variant={page === "login" || page === "register" ? "light" : "default"}
+                    size="md"
+                    radius="md"
+                    hiddenFrom="sm"
+                    aria-label={t("nav.logIn")}
+                    onClick={() => handleOpenLogin(false)}
+                  >
+                    <UserIcon />
+                  </ActionIcon>
+                </>
+              )}
             </Group>
           </Container>
         </AppShell.Header>
@@ -299,6 +505,21 @@ export function App() {
                 onBackHome={handleGoHome}
               />
             )}
+            {page === "login" && (
+              <LoginPage
+                onSuccess={handleGoHome}
+                onSwitchToRegister={handleOpenRegister}
+                onBackHome={handleGoHome}
+                showSharePrompt={loginSharePrompt}
+              />
+            )}
+            {page === "register" && (
+              <RegisterPage
+                onSuccess={handleGoHome}
+                onSwitchToLogin={() => handleOpenLogin(false)}
+                onBackHome={handleGoHome}
+              />
+            )}
             {page === "privacy" && <PrivacyPage onBackHome={handleGoHome} />}
             {page === "terms" && <TermsPage onBackHome={handleGoHome} />}
           </Box>
@@ -307,7 +528,7 @@ export function App() {
             component="footer"
             style={{
               backgroundColor: "var(--bistro-surface)",
-              borderTop: "var(--bistro-header-border)",
+              borderBlockStart: "var(--bistro-header-border)",
               paddingBlock: "0.875rem",
             }}
           >
@@ -373,6 +594,64 @@ export function App() {
           </Group>
         </Stack>
       </Modal>
+
+      <Modal
+        opened={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+        title={t("profileModal.title")}
+      >
+        <Stack gap="md">
+          <div>
+            <Badge variant="light" color="sage" radius="xl">
+              {t("profileModal.badge")}
+            </Badge>
+          </div>
+          {user && (
+            <Group gap="sm" wrap="nowrap">
+              <Indicator
+                color="sage"
+                size={9}
+                offset={3}
+                position="bottom-end"
+                withBorder
+                disabled={!user.isOnline}
+              >
+                <Avatar
+                  src={user.avatarUrl}
+                  alt={user.displayName}
+                  size={44}
+                  radius="xl"
+                  color="honey"
+                >
+                  {getUserInitials(user.displayName)}
+                </Avatar>
+              </Indicator>
+              <Box style={{ minWidth: 0 }}>
+                <Text fw={600} size="sm" truncate>
+                  {user.displayName}
+                </Text>
+                <Text size="xs" c="dimmed" truncate>
+                  @{user.username} · {user.email}
+                </Text>
+              </Box>
+            </Group>
+          )}
+          <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
+            {t("profileModal.description")}
+          </Text>
+          <Group justify="flex-end">
+            <Button onClick={() => setProfileModalOpen(false)}>{t("profileModal.close")}</Button>
+          </Group>
+        </Stack>
+      </Modal>
     </>
+  );
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }

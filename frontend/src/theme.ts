@@ -5,8 +5,10 @@ import {
   Chip,
   createTheme,
   defaultVariantColorsResolver,
+  Menu,
   Modal,
   Paper,
+  PasswordInput,
   Text,
   Textarea,
   TextInput,
@@ -160,11 +162,31 @@ export const theme = createTheme({
         },
       },
     }),
+    PasswordInput: PasswordInput.extend({
+      styles: {
+        input: {
+          backgroundColor: "var(--bistro-input-bg)",
+          borderColor: "var(--bistro-input-border)",
+        },
+      },
+    }),
     Textarea: Textarea.extend({
       styles: {
         input: {
           backgroundColor: "var(--bistro-input-bg)",
           borderColor: "var(--bistro-input-border)",
+        },
+      },
+    }),
+    Menu: Menu.extend({
+      defaultProps: {
+        radius: "md",
+        shadow: "md",
+      },
+      styles: {
+        dropdown: {
+          backgroundColor: "var(--bistro-surface)",
+          border: "var(--bistro-card-border)",
         },
       },
     }),

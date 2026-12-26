@@ -11,7 +11,66 @@
     "languageLabel": "Select language",
     "shareRecipe": "+ Share Recipe",
     "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
+    "switchToDark": "Switch to dark mode",
+    "logIn": "Log in",
+    "accountMenu": "Account menu",
+    "profile": "Profile",
+    "logOut": "Log out"
+  },
+  "profileModal": {
+    "title": "Your Profile",
+    "badge": "Coming in Milestone 3",
+    "description": "Your full cook profile, saved recipes, avatar upload, and friends list will arrive in Milestone 3.",
+    "close": "Close"
+  },
+  "auth": {
+    "orDivider": "or",
+    "continueWith42": "Continue with 42",
+    "togglePasswordVisibility": "Toggle password visibility",
+    "fields": {
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "chef_amira",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "passwordHint": "At least 8 characters with a letter and a number",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to save favorites, leave kitchen notes, and share your dishes.",
+      "sharePrompt": "Sign in to share your recipes with the FeedMe community.",
+      "submit": "Log in",
+      "noAccount": "New to FeedMe?",
+      "switchToRegister": "Create an account"
+    },
+    "register": {
+      "title": "Join the kitchen",
+      "subtitle": "Create your FeedMe account to publish recipes and connect with fellow home cooks.",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "switchToLogin": "Log in"
+    },
+    "validation": {
+      "usernameMin": "Username must be at least 3 characters.",
+      "usernameMax": "Username must be at most 20 characters.",
+      "usernamePattern": "Use only letters, numbers, and underscores.",
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Password is required.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordLetter": "Password must include at least one letter.",
+      "passwordNumber": "Password must include at least one number.",
+      "confirmPasswordRequired": "Please confirm your password.",
+      "confirmPasswordMatch": "Passwords do not match."
+    },
+    "errors": {
+      "loginFailed": "We couldn't sign you in. Please check your details and try again.",
+      "registerFailed": "We couldn't create your account right now. Please try again.",
+      "oauth42Failed": "42 sign-in didn't complete. Please try again."
+    }
   },
   "shareModal": {
     "title": "Share a Recipe",
