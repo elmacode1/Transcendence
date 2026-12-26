@@ -1,15 +1,18 @@
-import { Badge, Button, Card, Divider, Group, Stack, Text, Title } from "@mantine/core";
-import { useState } from "react";
+import { Badge, Box, Button, Card, Divider, Group, Stack, Text, Title } from "@mantine/core";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import type { Difficulty, Recipe } from "../data/mockRecipes.ts";
 
 interface RecipeCardProps {
   recipe: Recipe;
+  liked: boolean;
+  onToggleLike: (recipeId: string) => void;
+  onSelect: (recipeId: string) => void;
 }
 
 const DIFFICULTY_COLORS: Record<Difficulty, string> = {
-  easy: "teal",
-  medium: "orange",
+  easy: "sage",
+  medium: "honey",
   hard: "red",
 };
 
@@ -71,37 +74,122 @@ function HeartIcon({ filled }: { filled: boolean }) {
   );
 }
 
-export function RecipeCard({ recipe }: RecipeCardProps) {
+export function RecipeCard({ recipe, liked, onToggleLike, onSelect }: RecipeCardProps) {
   const { t } = useTranslation();
-  const [liked, setLiked] = useState(false);
 
   const title = t(`recipes.${recipe.id}.title`, { defaultValue: recipe.title });
   const description = t(`recipes.${recipe.id}.description`, { defaultValue: recipe.description });
   const likesCount = recipe.likesCount + (liked ? 1 : 0);
 
+  function handleCardKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(recipe.id);
+    }
+  }
+
+  function handleLikeClick(event: MouseEvent<HTMLButtonElement>) {
+    event.stopPropagation();
+    onToggleLike(recipe.id);
+  }
+
+  function handleLikeKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    event.stopPropagation();
+  }
+
   return (
     <Card
       shadow="sm"
       padding="lg"
-      radius="md"
-      withBorder
-      style={{ display: "flex", flexDirection: "column", height: "100%" }}
+      radius="lg"
+      role="button"
+      tabIndex={0}
+      aria-label={t("recipe.openDetail", { title })}
+      onClick={() => onSelect(recipe.id)}
+      onKeyDown={handleCardKeyDown}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        cursor: "pointer",
+        overflow: "hidden",
+        transition: "transform 160ms ease, box-shadow 160ms ease",
+      }}
     >
-      <Stack gap="sm" style={{ flex: 1 }}>
-        <Group justify="space-between" gap="xs" wrap="wrap">
-          <Badge variant="light" color="terracotta">
+      <Card.Section
+        style={{
+          position: "relative",
+          aspectRatio: "16 / 10",
+          overflow: "hidden",
+          backgroundColor: "#181715",
+        }}
+      >
+        <img
+          src={recipe.imageUrl}
+          alt={title}
+          loading="lazy"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+          }}
+        />
+
+        <Box
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, rgba(15, 15, 14, 0.28) 0%, rgba(15, 15, 14, 0.04) 45%, rgba(15, 15, 14, 0.72) 100%)",
+            pointerEvents: "none",
+          }}
+        />
+
+        <Group
+          justify="space-between"
+          align="center"
+          gap="xs"
+          wrap="wrap"
+          style={{
+            position: "absolute",
+            insetBlockEnd: "0.75rem",
+            insetInline: "0.75rem",
+          }}
+        >
+          <Badge
+            size="sm"
+            radius="xl"
+            style={{
+              backgroundColor: "rgba(15, 15, 14, 0.8)",
+              color: "#FAF8F5",
+              border: "1px solid rgba(250, 248, 245, 0.22)",
+              backdropFilter: "blur(6px)",
+            }}
+          >
             {t(`cuisines.${recipe.cuisine}`)}
           </Badge>
-          <Badge variant="outline" color={DIFFICULTY_COLORS[recipe.difficulty]}>
+
+          <Badge
+            size="sm"
+            radius="xl"
+            variant="filled"
+            color={DIFFICULTY_COLORS[recipe.difficulty]}
+            autoContrast
+          >
             {t(`difficulty.${recipe.difficulty}`)}
           </Badge>
         </Group>
+      </Card.Section>
 
-        <Title order={3} size="h4">
+      <Stack gap="sm" mt="md" style={{ flex: 1 }}>
+        <Title order={3} size="h4" lineClamp={2}>
           {title}
         </Title>
 
-        <Text size="sm" c="dimmed" style={{ flex: 1 }}>
+        <Text size="sm" c="dimmed" lineClamp={3} style={{ flex: 1 }}>
           {description}
         </Text>
 
@@ -129,12 +217,27 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         <Button
           size="xs"
           radius="xl"
-          variant={liked ? "filled" : "light"}
-          color="terracotta"
+          variant={liked ? "filled" : "default"}
+          color={liked ? "honey" : undefined}
+          fw={liked ? 700 : 500}
           leftSection={<HeartIcon filled={liked} />}
           aria-pressed={liked}
           aria-label={liked ? t("recipe.unlike") : t("recipe.like")}
-          onClick={() => setLiked((prev) => !prev)}
+          onClick={handleLikeClick}
+          onKeyDown={handleLikeKeyDown}
+          style={
+            liked
+              ? {
+                  border: "1px solid transparent",
+                  transition: "background-color 140ms ease, color 140ms ease",
+                }
+              : {
+                  backgroundColor: "var(--bistro-pill-bg)",
+                  borderColor: "var(--bistro-pill-border)",
+                  color: "var(--bistro-pill-text)",
+                  transition: "background-color 140ms ease, color 140ms ease",
+                }
+          }
         >
           {likesCount}
         </Button>

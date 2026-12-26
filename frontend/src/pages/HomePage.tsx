@@ -1,5 +1,6 @@
 import {
   Button,
+  Chip,
   Container,
   Group,
   Paper,
@@ -16,6 +17,16 @@ import { CUISINES, MOCK_RECIPES } from "../data/mockRecipes.ts";
 import type { Cuisine } from "../data/mockRecipes.ts";
 
 type CuisineFilter = Cuisine | "all";
+
+interface HomePageProps {
+  likedRecipeIds: ReadonlySet<string>;
+  onToggleLike: (recipeId: string) => void;
+  onSelectRecipe: (recipeId: string) => void;
+}
+
+function isCuisineFilter(value: string): value is CuisineFilter {
+  return value === "all" || CUISINES.some((cuisine) => cuisine === value);
+}
 
 function SearchIcon() {
   return (
@@ -36,7 +47,7 @@ function SearchIcon() {
   );
 }
 
-export function HomePage() {
+export function HomePage({ likedRecipeIds, onToggleLike, onSelectRecipe }: HomePageProps) {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCuisine, setSelectedCuisine] = useState<CuisineFilter>("all");
@@ -62,6 +73,7 @@ export function HomePage() {
       recipe.title,
       recipe.description,
       recipe.authorName,
+      ...recipe.ingredients,
     ]
       .join(" ")
       .toLowerCase();
@@ -92,33 +104,73 @@ export function HomePage() {
             size="md"
           />
 
-          <Group gap="xs" wrap="wrap">
-            <Button
-              size="xs"
-              radius="xl"
-              variant={selectedCuisine === "all" ? "filled" : "light"}
-              aria-pressed={selectedCuisine === "all"}
-              onClick={() => setSelectedCuisine("all")}
-            >
-              {t("home.allCuisines")}
-            </Button>
+          <Chip.Group
+            multiple={false}
+            value={selectedCuisine}
+            onChange={(value) => {
+              if (isCuisineFilter(value)) {
+                setSelectedCuisine(value);
+              }
+            }}
+          >
+            <Group gap="xs" wrap="wrap" role="group" aria-label={t("home.cuisineFilterLabel")}>
+              <Chip
+                value="all"
+                variant="filled"
+                size="sm"
+                styles={
+                  selectedCuisine === "all"
+                    ? {
+                        label: {
+                          borderColor: "transparent",
+                          fontWeight: 600,
+                        },
+                      }
+                    : {
+                        label: {
+                          backgroundColor: "var(--bistro-pill-bg)",
+                          borderColor: "var(--bistro-pill-border)",
+                          color: "var(--bistro-pill-text)",
+                          fontWeight: 500,
+                        },
+                      }
+                }
+              >
+                {t("home.allCuisines")}
+              </Chip>
 
-            {CUISINES.map((cuisine) => {
-              const isSelected = selectedCuisine === cuisine;
-              return (
-                <Button
-                  key={cuisine}
-                  size="xs"
-                  radius="xl"
-                  variant={isSelected ? "filled" : "light"}
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedCuisine(cuisine)}
-                >
-                  {t(`cuisines.${cuisine}`)}
-                </Button>
-              );
-            })}
-          </Group>
+              {CUISINES.map((cuisine) => {
+                const isSelected = selectedCuisine === cuisine;
+                return (
+                  <Chip
+                    key={cuisine}
+                    value={cuisine}
+                    variant="filled"
+                    size="sm"
+                    styles={
+                      isSelected
+                        ? {
+                            label: {
+                              borderColor: "transparent",
+                              fontWeight: 600,
+                            },
+                          }
+                        : {
+                            label: {
+                              backgroundColor: "var(--bistro-pill-bg)",
+                              borderColor: "var(--bistro-pill-border)",
+                              color: "var(--bistro-pill-text)",
+                              fontWeight: 500,
+                            },
+                          }
+                    }
+                  >
+                    {t(`cuisines.${cuisine}`)}
+                  </Chip>
+                );
+              })}
+            </Group>
+          </Chip.Group>
         </Stack>
 
         <Text size="sm" c="dimmed">
@@ -128,11 +180,23 @@ export function HomePage() {
         {filteredRecipes.length > 0 ? (
           <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
             {filteredRecipes.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                liked={likedRecipeIds.has(recipe.id)}
+                onToggleLike={onToggleLike}
+                onSelect={onSelectRecipe}
+              />
             ))}
           </SimpleGrid>
         ) : (
-          <Paper withBorder radius="md" p="xl" ta="center">
+          <Paper
+            shadow="sm"
+            radius="lg"
+            p="xl"
+            ta="center"
+            style={{ border: "var(--bistro-card-border)" }}
+          >
             <Stack align="center" gap="sm">
               <Title order={3}>{t("home.emptyTitle")}</Title>
               <Text size="sm" c="dimmed">

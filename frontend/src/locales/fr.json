@@ -8,13 +8,23 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "backHome": "Retour aux recettes",
-    "languageLabel": "Choisir la langue"
+    "languageLabel": "Choisir la langue",
+    "shareRecipe": "+ Partager",
+    "switchToLight": "Passer en mode clair",
+    "switchToDark": "Passer en mode sombre"
+  },
+  "shareModal": {
+    "title": "Partager une recette",
+    "badge": "Prochaine étape",
+    "description": "La publication de recettes sera bientôt reliée au serveur FeedMe afin que vous puissiez envoyer vos photos de plats, vos ingrédients et vos étapes de préparation.",
+    "close": "Compris"
   },
   "home": {
     "title": "Découvrez de délicieuses recettes",
     "subtitle": "Parcourez des plats chaleureux préparés par des passionnés de cuisine du monde entier.",
     "searchPlaceholder": "Rechercher une recette, un ingrédient ou un auteur...",
     "searchLabel": "Rechercher des recettes",
+    "cuisineFilterLabel": "Filtrer par cuisine",
     "allCuisines": "Toutes les cuisines",
     "resultsCount": "{{count}} recettes trouvées",
     "emptyTitle": "Aucune recette trouvée",
@@ -37,36 +47,191 @@
   "recipe": {
     "prep": "Prép.",
     "cook": "Cuisson",
+    "total": "Total",
     "minutes": "{{count}} min",
+    "servingsLabel": "Portions",
     "servings": "{{count}} portions",
     "by": "Par {{author}}",
     "like": "Aimer la recette",
-    "unlike": "Ne plus aimer la recette"
+    "unlike": "Ne plus aimer la recette",
+    "openDetail": "Ouvrir la recette : {{title}}",
+    "ingredientsTitle": "Ingrédients",
+    "ingredientsProgress": "{{checked}} sur {{total}} prêts",
+    "stepsTitle": "Étapes de préparation",
+    "stepLabel": "Étape {{number}}",
+    "commentsTitle": "Notes de la communauté",
+    "commentsCount": "{{count}} commentaires",
+    "commentAuthorLabel": "Votre prénom (optionnel)",
+    "commentAuthorPlaceholder": "Cuisinier maison",
+    "commentDefaultAuthor": "Cuisinier invité",
+    "commentLabel": "Ajouter un commentaire",
+    "commentPlaceholder": "Partagez une astuce, une variante ou votre impression sur ce plat...",
+    "commentPost": "Publier le commentaire",
+    "commentJustNow": "À l'instant",
+    "notFoundTitle": "Recette introuvable"
   },
   "recipes": {
     "lamb-tagine": {
       "title": "Tajine d'agneau aux abricots",
-      "description": "Agneau fondant mijoté doucement avec des abricots secs, des amandes grillées et de la cannelle."
+      "description": "Agneau fondant mijoté doucement avec des abricots secs, des amandes grillées et de la cannelle.",
+      "ingredients": [
+        "800 g d'épaule d'agneau coupée en morceaux",
+        "150 g d'abricots secs coupés en deux",
+        "2 oignons jaunes finement émincés",
+        "1 c. à café de cannelle, 1 c. à café de gingembre et une pincée de safran",
+        "50 g d'amandes mondées et dorées à la poêle"
+      ],
+      "steps": [
+        "Saisissez les morceaux d'agneau dans l'huile d'olive à feu vif jusqu'à ce qu'ils soient bien dorés.",
+        "Ajoutez les oignons, l'ail, la cannelle, le gingembre et le safran, puis mélangez jusqu'à ce que les épices embaument.",
+        "Mouillez à hauteur avec du bouillon chaud, couvrez hermétiquement et laissez mijoter 70 minutes à feu doux.",
+        "Incorporez les abricots pour les 20 dernières minutes, puis garnissez d'amandes grillées et de coriandre fraîche."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Une cuillère de miel de fleur d'oranger en fin de cuisson donne une brillance incroyable à la sauce.",
+          "createdAt": "Il y a 2 heures"
+        },
+        "c2": {
+          "body": "Préparé dans une cocotte en fonte faute de tajine en terre cuite : la viande était ultra fondante.",
+          "createdAt": "Hier"
+        }
+      }
     },
     "cacio-e-pepe": {
       "title": "Cacio e Pepe crémeux",
-      "description": "Pâtes romaines soyeuses enrobées de Pecorino Romano affiné et de poivre noir fraîchement moulu."
+      "description": "Pâtes romaines soyeuses enrobées de Pecorino Romano affiné et de poivre noir fraîchement moulu.",
+      "ingredients": [
+        "220 g de tonnarelli ou spaghetti tréfilés au bronze",
+        "100 g de Pecorino Romano affiné, finement râpé",
+        "2 c. à café de grains de poivre noir concassés",
+        "1 c. à soupe de beurre doux ou d'huile d'olive vierge extra",
+        "150 ml d'eau de cuisson des pâtes riche en amidon"
+      ],
+      "steps": [
+        "Faites cuire les pâtes dans une eau légèrement salée juste avant al dente en réservant une louche d'eau de cuisson.",
+        "Faites torréfier le poivre noir concassé 45 secondes à sec dans une grande poêle jusqu'à ce qu'il libère ses arômes.",
+        "Mélangez le Pecorino râpé avec un peu d'eau de cuisson tiède dans un bol pour former une crème lisse.",
+        "Transférez les pâtes dans la poêle hors du feu et enrobez-les avec la crème de fromage et un filet d'eau jusqu'à obtenir une sauce nappante."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Retirer la poêle du feu avant d'incorporer la pâte de Pecorino a évité tout grumeau !",
+          "createdAt": "Il y a 5 heures"
+        },
+        "c2": {
+          "body": "Avec du poivre de Tellicherry fraîchement concassé, la différence est impressionnante.",
+          "createdAt": "Il y a 2 jours"
+        }
+      }
     },
     "miso-ramen": {
       "title": "Bol de ramen au miso",
-      "description": "Bouillon miso savoureux garni de nouilles, maïs doux, ciboule et d'un œuf mollet."
+      "description": "Bouillon miso savoureux garni de nouilles, maïs doux, ciboule et d'un œuf mollet.",
+      "ingredients": [
+        "4 portions de nouilles ramen fraîches",
+        "4 c. à soupe de mélange de pâte miso rouge et blanche",
+        "1,2 L de bouillon de volaille ou kombu-shiitake",
+        "2 c. à soupe de pâte de sésame grillé, gingembre et ail hachés",
+        "4 œufs mollets, maïs doux et ciboule ciselée pour la garniture"
+      ],
+      "steps": [
+        "Faites revenir le gingembre, l'ail et les blancs de ciboule dans l'huile de sésame jusqu'à légère coloration.",
+        "Ajoutez le miso et la pâte de sésame, puis remuez doucement une minute pour développer l'umami.",
+        "Versez le bouillon chaud petit à petit et maintenez un léger frémissement sans jamais faire bouillir le miso.",
+        "Répartissez les nouilles dans des bols chauds, nappez de bouillon et disposez les œufs, le maïs et la ciboule."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Une pointe d'huile pimentée et une noisette de beurre au service rappellent vraiment les ramens de Sapporo.",
+          "createdAt": "Il y a 3 heures"
+        },
+        "c2": {
+          "body": "Testé avec un bouillon kombu-shiitake en version végétarienne : le résultat reste très riche.",
+          "createdAt": "Il y a 3 jours"
+        }
+      }
     },
     "ratatouille": {
       "title": "Ratatouille provençale",
-      "description": "Courgettes, aubergines, poivrons et tomates mûres mijotés à l'ail et au thym."
+      "description": "Courgettes, aubergines, poivrons et tomates mûres mijotés à l'ail et au thym.",
+      "ingredients": [
+        "2 courgettes moyennes et 1 fine aubergine coupées en fines rondelles",
+        "4 tomates Roma mûres tranchées finement",
+        "1 poivron rouge rôti et 400 g de tomates concassées pour la base",
+        "3 gousses d'ail, branches de thym frais et 3 c. à soupe d'huile d'olive",
+        "Fleur de sel, poivre du moulin et feuilles de basilic frais"
+      ],
+      "steps": [
+        "Faites mijoter les tomates concassées avec l'ail, le poivron rôti, l'huile d'olive et le thym jusqu'à obtenir une sauce veloutée.",
+        "Étalez cette base chaude de manière uniforme dans une poêle en fonte ou un plat rond.",
+        "Disposez les rondelles de courgette, d'aubergine et de tomate en spirales serrées par-dessus.",
+        "Badigeonnez d'huile d'olive, couvrez de papier cuisson, enfournez 30 minutes à 190 °C puis 10 minutes à découvert pour caraméliser."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Encore meilleure le lendemain sur une tranche de pain au levain grillé avec un peu de chèvre frais.",
+          "createdAt": "Il y a 6 heures"
+        },
+        "c2": {
+          "body": "La mandoline pour des tranches régulières donne un rendu digne d'un vrai bistrot !",
+          "createdAt": "Il y a 4 jours"
+        }
+      }
     },
     "chipotle-tacos": {
       "title": "Tacos fumés aux haricots chipotle",
-      "description": "Tortillas de maïs garnies de haricots noirs épicés, salade de chou croquante et crème au citron vert."
+      "description": "Tortillas de maïs garnies de haricots noirs épicés, salade de chou croquante et crème au citron vert.",
+      "ingredients": [
+        "9 petites tortillas de maïs moulues sur pierre",
+        "400 g de haricots noirs cuits, rincés et égouttés",
+        "2 piments chipotle en sauce adobo finement hachés avec 1 c. à soupe de sauce",
+        "200 g de chou vert émincé assaisonné de jus de citron vert",
+        "80 ml de crème fraîche, coriandre fraîche et oignon blanc ciselé"
+      ],
+      "steps": [
+        "Faites mijoter les haricots noirs avec le chipotle, la sauce adobo, le cumin et un filet d'eau pendant 8 minutes.",
+        "Écrasez grossièrement un quart des haricots dans la poêle pour obtenir une garniture onctueuse.",
+        "Chauffez les tortillas de maïs à sec sur une poêle brûlante 30 secondes par face jusqu'à ce qu'elles soient souples.",
+        "Garnissez de haricots fumés, puis ajoutez généreusement la salade de chou, la crème au citron vert, l'oignon et la coriandre."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Mon dîner express préféré de la semaine, surtout avec des pickles d'oignons rouges par-dessus.",
+          "createdAt": "Il y a 1 heure"
+        },
+        "c2": {
+          "body": "Doubler les tortillas chaudes permet de tout garder intact jusqu'à la dernière bouchée.",
+          "createdAt": "Il y a 2 jours"
+        }
+      }
     },
     "shakshuka": {
       "title": "Chakchouka aux tomates épicées",
-      "description": "Œufs pochés dans une poêlée parfumée de tomates au cumin, poivrons doux et herbes fraîches."
+      "description": "Œufs pochés dans une poêlée parfumée de tomates au cumin, poivrons doux et herbes fraîches.",
+      "ingredients": [
+        "4 gros œufs frais",
+        "400 g de tomates mûres concassées",
+        "1 poivron rouge et 1 petit oignon coupés en petits dés",
+        "1 c. à café de cumin torréfié, 1 c. à café de paprika fumé et une pincée de piment",
+        "Persil plat frais, feta émiettée et pain croustillant pour servir"
+      ],
+      "steps": [
+        "Faites fondre l'oignon et le poivron rouge dans l'huile d'olive chaude jusqu'à ce qu'ils soient tendres et légèrement grillés.",
+        "Faites revenir l'ail, le cumin, le paprika fumé et le piment 30 secondes, puis versez les tomates concassées.",
+        "Laissez réduire la sauce 10 minutes, creusez quatre petits puits et cassez un œuf dans chacun.",
+        "Couvrez la poêle et poursuivez la cuisson 5 à 6 minutes jusqu'à ce que les blancs prennent tout en gardant les jaunes coulants ; parsemez d'herbes et de feta."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Servie directement dans la poêle en fonte avec du pain pita chaud, c'est le brunch idéal du dimanche.",
+          "createdAt": "Il y a 4 heures"
+        },
+        "c2": {
+          "body": "La touche de paprika fumé se marie merveilleusement bien avec la feta de brebis.",
+          "createdAt": "Il y a 5 jours"
+        }
+      }
     }
   },
   "footer": {

@@ -7,7 +7,7 @@ type ApiStatus = "checking" | "online" | "offline";
 
 const STATUS_COLOR: Record<ApiStatus, string> = {
   checking: "gray",
-  online: "teal",
+  online: "sage",
   offline: "red",
 };
 

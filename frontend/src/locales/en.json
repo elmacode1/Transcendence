@@ -8,13 +8,23 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "backHome": "Back to recipes",
-    "languageLabel": "Select language"
+    "languageLabel": "Select language",
+    "shareRecipe": "+ Share Recipe",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "shareModal": {
+    "title": "Share a Recipe",
+    "badge": "Coming next",
+    "description": "Recipe publishing connects in the next milestone so you can upload dish photos, ingredients, and step-by-step instructions directly to FeedMe.",
+    "close": "Got it"
   },
   "home": {
     "title": "Discover delicious recipes",
     "subtitle": "Browse warm, everyday dishes crafted by home cooks around the world.",
     "searchPlaceholder": "Search recipes, ingredients, or authors...",
     "searchLabel": "Search recipes",
+    "cuisineFilterLabel": "Filter by cuisine",
     "allCuisines": "All cuisines",
     "resultsCount": "{{count}} recipes found",
     "emptyTitle": "No matching recipes",
@@ -37,36 +47,191 @@
   "recipe": {
     "prep": "Prep",
     "cook": "Cook",
+    "total": "Total",
     "minutes": "{{count}} min",
+    "servingsLabel": "Servings",
     "servings": "{{count}} servings",
     "by": "By {{author}}",
     "like": "Like recipe",
-    "unlike": "Unlike recipe"
+    "unlike": "Unlike recipe",
+    "openDetail": "Open recipe: {{title}}",
+    "ingredientsTitle": "Ingredients",
+    "ingredientsProgress": "{{checked}} of {{total}} ready",
+    "stepsTitle": "Preparation Steps",
+    "stepLabel": "Step {{number}}",
+    "commentsTitle": "Community Notes",
+    "commentsCount": "{{count}} comments",
+    "commentAuthorLabel": "Your name (optional)",
+    "commentAuthorPlaceholder": "Home cook",
+    "commentDefaultAuthor": "Guest Cook",
+    "commentLabel": "Add a note",
+    "commentPlaceholder": "Share a kitchen tip, substitution, or how the dish turned out...",
+    "commentPost": "Post comment",
+    "commentJustNow": "Just now",
+    "notFoundTitle": "Recipe not found"
   },
   "recipes": {
     "lamb-tagine": {
       "title": "Moroccan Lamb Tagine with Apricots",
-      "description": "Slow-simmered tender lamb with sweet dried apricots, toasted almonds, and warm cinnamon."
+      "description": "Slow-simmered tender lamb with sweet dried apricots, toasted almonds, and warm cinnamon.",
+      "ingredients": [
+        "800 g lamb shoulder, cut into bite-sized chunks",
+        "150 g dried apricots, halved",
+        "2 yellow onions, thinly sliced",
+        "1 tsp ground cinnamon, 1 tsp ground ginger, and a pinch of saffron",
+        "50 g blanched almonds, toasted until golden"
+      ],
+      "steps": [
+        "Sear the lamb chunks in olive oil over medium-high heat until deeply browned on all sides.",
+        "Fold in the sliced onions, garlic, cinnamon, ginger, and saffron, stirring until fragrant.",
+        "Pour in warm stock to barely cover, lower the heat, cover tightly, and simmer gently for 70 minutes.",
+        "Stir in the apricots for the final 20 minutes, then finish with toasted almonds and fresh cilantro."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Adding a spoonful of orange blossom honey at the end gives the glaze an unforgettable shine.",
+          "createdAt": "2 hours ago"
+        },
+        "c2": {
+          "body": "Made this in a heavy Dutch oven since I don't own a clay tagine—the lamb melted right off the fork.",
+          "createdAt": "Yesterday"
+        }
+      }
     },
     "cacio-e-pepe": {
       "title": "Creamy Cacio e Pepe",
-      "description": "Silky Roman pasta tossed with aged Pecorino Romano and freshly cracked black pepper."
+      "description": "Silky Roman pasta tossed with aged Pecorino Romano and freshly cracked black pepper.",
+      "ingredients": [
+        "220 g tonnarelli or bronze-die spaghetti",
+        "100 g aged Pecorino Romano, finely grated",
+        "2 tsp whole black peppercorns, coarsely cracked",
+        "1 tbsp unsalted butter or extra-virgin olive oil",
+        "150 ml starchy pasta cooking water, reserved"
+      ],
+      "steps": [
+        "Boil the pasta in lightly salted water until just shy of al dente, reserving a mug of starchy water.",
+        "Toast the cracked black pepper in a wide dry skillet for 45 seconds until warm and aromatic.",
+        "Whisk the grated Pecorino with a splash of warm pasta water in a bowl to form a smooth paste.",
+        "Transfer the pasta to the skillet off the heat, toss with the cheese paste and splashes of water until glossy."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Taking the pan completely off the flame before mixing in the Pecorino paste prevented any clumping!",
+          "createdAt": "5 hours ago"
+        },
+        "c2": {
+          "body": "Freshly toasted Tellicherry peppercorns make a night-and-day difference here.",
+          "createdAt": "2 days ago"
+        }
+      }
     },
     "miso-ramen": {
       "title": "Rich Miso Ramen Bowl",
-      "description": "Savory miso broth layered with springy noodles, sweet corn, scallions, and a soft-boiled egg."
+      "description": "Savory miso broth layered with springy noodles, sweet corn, scallions, and a soft-boiled egg.",
+      "ingredients": [
+        "4 portions fresh ramen noodles",
+        "4 tbsp red and white miso paste, blended",
+        "1.2 L rich chicken or kombu-shiitake broth",
+        "2 tbsp toasted sesame paste and minced ginger-garlic aromatics",
+        "4 jammy soft-boiled eggs, sweet corn, and sliced scallions for topping"
+      ],
+      "steps": [
+        "Sauté minced ginger, garlic, and scallion whites in sesame oil until fragrant and lightly golden.",
+        "Whisk in the miso and sesame paste, cooking gently for one minute to deepen the umami aroma.",
+        "Gradually ladle in hot broth and keep at a bare simmer—avoid boiling so the miso stays vibrant.",
+        "Divide cooked ramen noodles into warmed bowls, ladle over the broth, and arrange eggs, corn, and greens."
+      ],
+      "comments": {
+        "c1": {
+          "body": "A drop of chili crisp and a small pat of butter right before serving makes this taste like Sapporo.",
+          "createdAt": "3 hours ago"
+        },
+        "c2": {
+          "body": "Used kombu-shiitake stock for a vegetarian version and the broth was still remarkably rich.",
+          "createdAt": "3 days ago"
+        }
+      }
     },
     "ratatouille": {
       "title": "Provençal Ratatouille",
-      "description": "Roasted zucchini, eggplant, bell peppers, and ripe tomatoes infused with garlic and thyme."
+      "description": "Roasted zucchini, eggplant, bell peppers, and ripe tomatoes infused with garlic and thyme.",
+      "ingredients": [
+        "2 medium zucchini and 1 slender eggplant, sliced into thin rounds",
+        "4 ripe Roma tomatoes, thinly sliced",
+        "1 roasted red bell pepper and 400 g crushed tomatoes for the piperade base",
+        "3 cloves garlic, fresh thyme sprigs, and 3 tbsp olive oil",
+        "Flaky sea salt, cracked black pepper, and fresh basil leaves"
+      ],
+      "steps": [
+        "Simmer crushed tomatoes with garlic, roasted bell pepper, olive oil, and thyme until thick and velvety.",
+        "Spread the warm tomato base evenly across a cast-iron skillet or baking dish.",
+        "Arrange alternating rounds of zucchini, eggplant, and tomato in tight concentric spirals on top.",
+        "Brush with olive oil, cover with parchment, bake at 190°C for 30 minutes, then uncover 10 minutes to caramelize."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Even better the next day on toasted sourdough with a crumble of goat cheese.",
+          "createdAt": "6 hours ago"
+        },
+        "c2": {
+          "body": "Using a mandoline to slice everything evenly made the spiral look straight out of a bistro!",
+          "createdAt": "4 days ago"
+        }
+      }
     },
     "chipotle-tacos": {
       "title": "Smoky Chipotle Bean Tacos",
-      "description": "Warm corn tortillas filled with spiced black beans, crisp cabbage slaw, and lime crema."
+      "description": "Warm corn tortillas filled with spiced black beans, crisp cabbage slaw, and lime crema.",
+      "ingredients": [
+        "9 small stone-ground corn tortillas",
+        "400 g cooked black beans, drained and rinsed",
+        "2 chipotle peppers in adobo, finely chopped with 1 tbsp sauce",
+        "200 g shredded green cabbage tossed with fresh lime juice",
+        "80 ml sour cream or crema, fresh cilantro, and diced white onion"
+      ],
+      "steps": [
+        "Simmer black beans with minced chipotle, adobo sauce, cumin, and a splash of water for 8 minutes.",
+        "Lightly mash a quarter of the beans in the pan so the filling turns creamy and clings to the tortillas.",
+        "Char the corn tortillas directly over a hot dry skillet for 30 seconds per side until pliable.",
+        "Spoon in the smoky beans and top generously with crisp cabbage slaw, lime crema, onion, and cilantro."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Quickest weeknight dinner in my rotation—pickled red onions on top take it over the edge.",
+          "createdAt": "1 hour ago"
+        },
+        "c2": {
+          "body": "Double-stacking the warm corn tortillas kept every bite intact without tearing.",
+          "createdAt": "2 days ago"
+        }
+      }
     },
     "shakshuka": {
       "title": "Spiced Tomato Shakshuka",
-      "description": "Eggs gently poached in a bubbling skillet of cumin-scented tomatoes, peppers, and fresh herbs."
+      "description": "Eggs gently poached in a bubbling skillet of cumin-scented tomatoes, peppers, and fresh herbs.",
+      "ingredients": [
+        "4 large fresh eggs",
+        "400 g crushed vine-ripened tomatoes",
+        "1 red bell pepper and 1 small onion, finely diced",
+        "1 tsp toasted cumin, 1 tsp smoked paprika, and a pinch of chili flakes",
+        "Fresh flat-leaf parsley, crumbled feta, and crusty bread for dipping"
+      ],
+      "steps": [
+        "Soften the diced onion and red bell pepper in warm olive oil until sweet and lightly charred at the edges.",
+        "Bloom the garlic, cumin, smoked paprika, and chili flakes for 30 seconds, then pour in the crushed tomatoes.",
+        "Simmer the sauce for 10 minutes until rich, then carve four small wells and crack an egg into each.",
+        "Cover the skillet and cook 5 to 6 minutes until whites are set and yolks stay runny; scatter herbs and feta."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Serving straight from the cast-iron pan with warm pita bread is weekend brunch perfection.",
+          "createdAt": "4 hours ago"
+        },
+        "c2": {
+          "body": "Loved the hint of smoked paprika—paired wonderfully with tangy sheep's milk feta.",
+          "createdAt": "5 days ago"
+        }
+      }
     }
   },
   "footer": {
