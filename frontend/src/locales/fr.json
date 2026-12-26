@@ -1,0 +1,116 @@
+{
+  "app": {
+    "name": "FeedMe",
+    "tagline": "Des recettes maison partagées par notre communauté"
+  },
+  "nav": {
+    "home": "Recettes",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "backHome": "Retour aux recettes",
+    "languageLabel": "Choisir la langue"
+  },
+  "home": {
+    "title": "Découvrez de délicieuses recettes",
+    "subtitle": "Parcourez des plats chaleureux préparés par des passionnés de cuisine du monde entier.",
+    "searchPlaceholder": "Rechercher une recette, un ingrédient ou un auteur...",
+    "searchLabel": "Rechercher des recettes",
+    "allCuisines": "Toutes les cuisines",
+    "resultsCount": "{{count}} recettes trouvées",
+    "emptyTitle": "Aucune recette trouvée",
+    "emptyDescription": "Essayez un autre mot-clé ou réinitialisez le filtre de cuisine.",
+    "clearFilters": "Réinitialiser les filtres"
+  },
+  "cuisines": {
+    "moroccan": "Marocaine",
+    "italian": "Italienne",
+    "japanese": "Japonaise",
+    "french": "Française",
+    "mexican": "Mexicaine",
+    "mediterranean": "Méditerranéenne"
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile"
+  },
+  "recipe": {
+    "prep": "Prép.",
+    "cook": "Cuisson",
+    "minutes": "{{count}} min",
+    "servings": "{{count}} portions",
+    "by": "Par {{author}}",
+    "like": "Aimer la recette",
+    "unlike": "Ne plus aimer la recette"
+  },
+  "recipes": {
+    "lamb-tagine": {
+      "title": "Tajine d'agneau aux abricots",
+      "description": "Agneau fondant mijoté doucement avec des abricots secs, des amandes grillées et de la cannelle."
+    },
+    "cacio-e-pepe": {
+      "title": "Cacio e Pepe crémeux",
+      "description": "Pâtes romaines soyeuses enrobées de Pecorino Romano affiné et de poivre noir fraîchement moulu."
+    },
+    "miso-ramen": {
+      "title": "Bol de ramen au miso",
+      "description": "Bouillon miso savoureux garni de nouilles, maïs doux, ciboule et d'un œuf mollet."
+    },
+    "ratatouille": {
+      "title": "Ratatouille provençale",
+      "description": "Courgettes, aubergines, poivrons et tomates mûres mijotés à l'ail et au thym."
+    },
+    "chipotle-tacos": {
+      "title": "Tacos fumés aux haricots chipotle",
+      "description": "Tortillas de maïs garnies de haricots noirs épicés, salade de chou croquante et crème au citron vert."
+    },
+    "shakshuka": {
+      "title": "Chakchouka aux tomates épicées",
+      "description": "Œufs pochés dans une poêlée parfumée de tomates au cumin, poivrons doux et herbes fraîches."
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} FeedMe",
+    "apiChecking": "API : Vérification",
+    "apiOnline": "API : En ligne",
+    "apiOffline": "API : Hors ligne"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "intro": "FeedMe respecte votre vie privée. Cette politique explique quelles données nous collectons lorsque vous consultez ou partagez des recettes, et comment nous les protégeons.",
+    "sections": [
+      {
+        "heading": "Données collectées",
+        "body": "Lors de la création de votre compte, nous enregistrons votre nom d'utilisateur, votre adresse e-mail et vos informations de profil. Les recettes, commentaires et mentions « J'aime » publiés sont associés à votre compte afin de les afficher à la communauté."
+      },
+      {
+        "heading": "Cookies et sessions",
+        "body": "Nous utilisons uniquement des cookies de session strictement nécessaires pour maintenir votre connexion et sécuriser votre compte. Nous ne vendons jamais vos données personnelles et ne les partageons pas avec des régies publicitaires."
+      },
+      {
+        "heading": "Vos droits et suppression des données",
+        "body": "Vous pouvez modifier votre profil, éditer ou supprimer vos recettes, ou demander la suppression complète de votre compte et de vos données personnelles à tout moment depuis vos paramètres ou en contactant l'équipe FeedMe."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "intro": "En accédant à FeedMe ou en utilisant la plateforme, vous acceptez les présentes conditions d'utilisation. Merci de les lire attentivement avant de publier des recettes.",
+    "sections": [
+      {
+        "heading": "Contenu et propriété intellectuelle",
+        "body": "Vous conservez la propriété des recettes, photos et notes que vous publiez sur FeedMe. En les publiant, vous autorisez FeedMe à les afficher et les partager avec les autres membres de la plateforme."
+      },
+      {
+        "heading": "Règles de bonne conduite",
+        "body": "Respectez les autres membres. Ne publiez pas de spam, de liens malveillants, de contenus protégés sans autorisation ou de commentaires abusifs. Nous pouvons retirer tout contenu contraire à ces règles ou suspendre les comptes concernés."
+      },
+      {
+        "heading": "Disponibilité du service",
+        "body": "FeedMe est fourni en l'état dans un cadre éducatif et communautaire. Nous faisons notre maximum pour assurer la fiabilité et la sécurité du service, sans pouvoir garantir une disponibilité ininterrompue."
+      }
+    ]
+  }
+}

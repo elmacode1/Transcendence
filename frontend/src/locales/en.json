@@ -1,0 +1,116 @@
+{
+  "app": {
+    "name": "FeedMe",
+    "tagline": "Home-cooked recipes shared by our community"
+  },
+  "nav": {
+    "home": "Recipes",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "backHome": "Back to recipes",
+    "languageLabel": "Select language"
+  },
+  "home": {
+    "title": "Discover delicious recipes",
+    "subtitle": "Browse warm, everyday dishes crafted by home cooks around the world.",
+    "searchPlaceholder": "Search recipes, ingredients, or authors...",
+    "searchLabel": "Search recipes",
+    "allCuisines": "All cuisines",
+    "resultsCount": "{{count}} recipes found",
+    "emptyTitle": "No matching recipes",
+    "emptyDescription": "Try a different keyword or clear the cuisine filter.",
+    "clearFilters": "Reset filters"
+  },
+  "cuisines": {
+    "moroccan": "Moroccan",
+    "italian": "Italian",
+    "japanese": "Japanese",
+    "french": "French",
+    "mexican": "Mexican",
+    "mediterranean": "Mediterranean"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Challenging"
+  },
+  "recipe": {
+    "prep": "Prep",
+    "cook": "Cook",
+    "minutes": "{{count}} min",
+    "servings": "{{count}} servings",
+    "by": "By {{author}}",
+    "like": "Like recipe",
+    "unlike": "Unlike recipe"
+  },
+  "recipes": {
+    "lamb-tagine": {
+      "title": "Moroccan Lamb Tagine with Apricots",
+      "description": "Slow-simmered tender lamb with sweet dried apricots, toasted almonds, and warm cinnamon."
+    },
+    "cacio-e-pepe": {
+      "title": "Creamy Cacio e Pepe",
+      "description": "Silky Roman pasta tossed with aged Pecorino Romano and freshly cracked black pepper."
+    },
+    "miso-ramen": {
+      "title": "Rich Miso Ramen Bowl",
+      "description": "Savory miso broth layered with springy noodles, sweet corn, scallions, and a soft-boiled egg."
+    },
+    "ratatouille": {
+      "title": "Provençal Ratatouille",
+      "description": "Roasted zucchini, eggplant, bell peppers, and ripe tomatoes infused with garlic and thyme."
+    },
+    "chipotle-tacos": {
+      "title": "Smoky Chipotle Bean Tacos",
+      "description": "Warm corn tortillas filled with spiced black beans, crisp cabbage slaw, and lime crema."
+    },
+    "shakshuka": {
+      "title": "Spiced Tomato Shakshuka",
+      "description": "Eggs gently poached in a bubbling skillet of cumin-scented tomatoes, peppers, and fresh herbs."
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} FeedMe",
+    "apiChecking": "API: Checking",
+    "apiOnline": "API: Online",
+    "apiOffline": "API: Offline"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: December 2026",
+    "intro": "FeedMe respects your privacy. This policy explains what data we collect when you browse or share recipes on our platform and how we protect it.",
+    "sections": [
+      {
+        "heading": "Information We Collect",
+        "body": "When you create an account, we store your chosen username, email address, and profile details. When you publish recipes, comments, or likes, that content is linked to your account so the community can view and interact with it."
+      },
+      {
+        "heading": "Cookies and Sessions",
+        "body": "We use strictly necessary session cookies to keep you signed in and protect your account against unauthorized requests. We do not sell your personal information or share it with third-party advertising networks."
+      },
+      {
+        "heading": "Your Rights and Data Deletion",
+        "body": "You may update your profile, edit or delete your posted recipes, or request complete deletion of your account and personal data at any time through your account settings or by contacting the FeedMe team."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "Last updated: December 2026",
+    "intro": "By accessing or using FeedMe, you agree to these Terms of Service. Please read them carefully before sharing recipes or interacting with other cooks.",
+    "sections": [
+      {
+        "heading": "Community Content and Ownership",
+        "body": "You keep ownership of the recipes, photos, and notes you post on FeedMe. By publishing them, you grant FeedMe permission to display and share them with other users of the platform."
+      },
+      {
+        "heading": "Acceptable Use",
+        "body": "Treat fellow members with respect. Do not post spam, malicious links, copyrighted material you do not have permission to share, or abusive comments. We may remove content or suspend accounts that violate these rules."
+      },
+      {
+        "heading": "Service Availability",
+        "body": "FeedMe is provided as-is for educational and community recipe sharing. While we strive to keep the service reliable and secure, we cannot guarantee uninterrupted availability and may update features over time."
+      }
+    ]
+  }
+}
