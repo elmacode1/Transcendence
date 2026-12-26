@@ -13,14 +13,13 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RecipeCard } from "../components/RecipeCard.tsx";
-import { CUISINES, MOCK_RECIPES } from "../data/mockRecipes.ts";
+import { useRecipes } from "../context/RecipesContext.tsx";
+import { CUISINES, resolveRecipeContent } from "../data/mockRecipes.ts";
 import type { Cuisine } from "../data/mockRecipes.ts";
 
 type CuisineFilter = Cuisine | "all";
 
 interface HomePageProps {
-  likedRecipeIds: ReadonlySet<string>;
-  onToggleLike: (recipeId: string) => void;
   onSelectRecipe: (recipeId: string) => void;
 }
 
@@ -47,33 +46,31 @@ function SearchIcon() {
   );
 }
 
-export function HomePage({ likedRecipeIds, onToggleLike, onSelectRecipe }: HomePageProps) {
+export function HomePage({ onSelectRecipe }: HomePageProps) {
   const { t } = useTranslation();
+  const { recipes, likedRecipeIds, toggleLike } = useRecipes();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCuisine, setSelectedCuisine] = useState<CuisineFilter>("all");
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredRecipes = MOCK_RECIPES.filter((recipe) => {
+  const filteredRecipes = recipes.filter((recipe) => {
     if (selectedCuisine !== "all" && recipe.cuisine !== selectedCuisine) {
       return false;
     }
     if (!normalizedQuery) return true;
 
-    const localizedTitle = t(`recipes.${recipe.id}.title`, { defaultValue: recipe.title });
-    const localizedDescription = t(`recipes.${recipe.id}.description`, {
-      defaultValue: recipe.description,
-    });
+    const resolved = resolveRecipeContent(recipe, t);
     const localizedCuisine = t(`cuisines.${recipe.cuisine}`);
 
     const searchableText = [
-      localizedTitle,
-      localizedDescription,
+      resolved.title,
+      resolved.description,
       localizedCuisine,
       recipe.title,
       recipe.description,
       recipe.authorName,
-      ...recipe.ingredients,
+      ...resolved.ingredients,
     ]
       .join(" ")
       .toLowerCase();
@@ -184,7 +181,7 @@ export function HomePage({ likedRecipeIds, onToggleLike, onSelectRecipe }: HomeP
                 key={recipe.id}
                 recipe={recipe}
                 liked={likedRecipeIds.has(recipe.id)}
-                onToggleLike={onToggleLike}
+                onToggleLike={toggleLike}
                 onSelect={onSelectRecipe}
               />
             ))}

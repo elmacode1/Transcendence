@@ -22,17 +22,19 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiHealthBadge } from "./components/ApiHealthBadge.tsx";
 import { AuthProvider, useAuth } from "./context/AuthContext.tsx";
-import { MOCK_RECIPES } from "./data/mockRecipes.ts";
+import { RecipesProvider, useRecipes } from "./context/RecipesContext.tsx";
 import { SUPPORTED_LANGUAGES, isRtlLanguage } from "./i18n.ts";
 import type { SupportedLanguage } from "./i18n.ts";
 import { HomePage } from "./pages/HomePage.tsx";
 import { LoginPage } from "./pages/LoginPage.tsx";
 import { PrivacyPage } from "./pages/PrivacyPage.tsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.tsx";
+import { RecipeFormPage } from "./pages/RecipeFormPage.tsx";
 import { RegisterPage } from "./pages/RegisterPage.tsx";
 import { TermsPage } from "./pages/TermsPage.tsx";
 
-type Page = "home" | "recipe" | "privacy" | "terms" | "login" | "register";
+type Page =
+  "home" | "recipe" | "create-recipe" | "edit-recipe" | "privacy" | "terms" | "login" | "register";
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: "EN",
@@ -187,18 +189,24 @@ function AppContent() {
   const { setColorScheme } = useMantineColorScheme();
   const computedColorScheme = useComputedColorScheme("dark");
   const { user, logout } = useAuth();
+  const { recipes, likedRecipeIds, toggleLike, deleteRecipe } = useRecipes();
   const [page, setPage] = useState<Page>("home");
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [loginSharePrompt, setLoginSharePrompt] = useState(false);
-  const [likedRecipeIds, setLikedRecipeIds] = useState<ReadonlySet<string>>(() => new Set());
 
   const activeLanguage = toSupportedLanguage(i18n.language);
   const isDark = computedColorScheme === "dark";
   const selectedRecipe =
     selectedRecipeId !== null
-      ? (MOCK_RECIPES.find((item) => item.id === selectedRecipeId) ?? null)
+      ? (recipes.find((item) => item.id === selectedRecipeId) ?? null)
+      : null;
+  const editingRecipe =
+    editingRecipeId !== null ? (recipes.find((item) => item.id === editingRecipeId) ?? null) : null;
+  const editableRecipe =
+    user !== null && editingRecipe !== null && editingRecipe.authorId === user.id
+      ? editingRecipe
       : null;
 
   useEffect(() => {
@@ -218,24 +226,28 @@ function AppContent() {
 
   function handleGoHome() {
     setSelectedRecipeId(null);
+    setEditingRecipeId(null);
     setLoginSharePrompt(false);
     setPage("home");
   }
 
   function handleSelectRecipe(recipeId: string) {
     setSelectedRecipeId(recipeId);
+    setEditingRecipeId(null);
     setLoginSharePrompt(false);
     setPage("recipe");
   }
 
   function handleOpenLogin(fromShare = false) {
     setSelectedRecipeId(null);
+    setEditingRecipeId(null);
     setLoginSharePrompt(fromShare);
     setPage("login");
   }
 
   function handleOpenRegister() {
     setSelectedRecipeId(null);
+    setEditingRecipeId(null);
     setLoginSharePrompt(false);
     setPage("register");
   }
@@ -245,25 +257,47 @@ function AppContent() {
       handleOpenLogin(true);
       return;
     }
-    setShareModalOpen(true);
+    setEditingRecipeId(null);
+    setLoginSharePrompt(false);
+    setPage("create-recipe");
+  }
+
+  function handleEditRecipe(recipeId: string) {
+    if (!user) {
+      handleOpenLogin(false);
+      return;
+    }
+    const target = recipes.find((item) => item.id === recipeId);
+    if (!target || target.authorId !== user.id) {
+      handleGoHome();
+      return;
+    }
+    setSelectedRecipeId(recipeId);
+    setEditingRecipeId(recipeId);
+    setPage("edit-recipe");
+  }
+
+  function handleDeleteRecipe(recipeId: string) {
+    deleteRecipe(recipeId);
+    setSelectedRecipeId(null);
+    setEditingRecipeId(null);
+    setPage("home");
+  }
+
+  function handleRecipeSaved(recipeId: string) {
+    setEditingRecipeId(null);
+    setSelectedRecipeId(recipeId);
+    setPage("recipe");
   }
 
   async function handleLogout() {
     await logout();
     setProfileModalOpen(false);
-    setShareModalOpen(false);
-  }
-
-  function handleToggleLike(recipeId: string) {
-    setLikedRecipeIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(recipeId)) {
-        next.delete(recipeId);
-      } else {
-        next.add(recipeId);
-      }
-      return next;
-    });
+    setEditingRecipeId(null);
+    if (page === "create-recipe" || page === "edit-recipe") {
+      setSelectedRecipeId(null);
+      setPage("home");
+    }
   }
 
   return (
@@ -323,7 +357,7 @@ function AppContent() {
                 size="md"
                 radius="xl"
                 hiddenFrom="sm"
-                aria-label={t("shareModal.title")}
+                aria-label={t("recipeForm.createTitle")}
                 onClick={handleShareClick}
               >
                 <PlusIcon />
@@ -489,22 +523,49 @@ function AppContent() {
           }}
         >
           <Box style={{ flex: 1, paddingBlock: "0.75rem" }}>
-            {page === "home" && (
-              <HomePage
-                likedRecipeIds={likedRecipeIds}
-                onToggleLike={handleToggleLike}
-                onSelectRecipe={handleSelectRecipe}
-              />
-            )}
-            {page === "recipe" && selectedRecipe && (
-              <RecipeDetailPage
-                key={selectedRecipe.id}
-                recipe={selectedRecipe}
-                liked={likedRecipeIds.has(selectedRecipe.id)}
-                onToggleLike={handleToggleLike}
-                onBackHome={handleGoHome}
-              />
-            )}
+            {page === "home" && <HomePage onSelectRecipe={handleSelectRecipe} />}
+            {page === "recipe" &&
+              (selectedRecipe ? (
+                <RecipeDetailPage
+                  key={selectedRecipe.id}
+                  recipe={selectedRecipe}
+                  liked={likedRecipeIds.has(selectedRecipe.id)}
+                  onToggleLike={toggleLike}
+                  onEditRecipe={handleEditRecipe}
+                  onDeleteRecipe={handleDeleteRecipe}
+                  onBackHome={handleGoHome}
+                />
+              ) : (
+                <HomePage onSelectRecipe={handleSelectRecipe} />
+              ))}
+            {page === "create-recipe" &&
+              (user ? (
+                <RecipeFormPage
+                  key="create"
+                  mode="create"
+                  onSaved={handleRecipeSaved}
+                  onCancel={handleGoHome}
+                />
+              ) : (
+                <LoginPage
+                  onSuccess={() => setPage("create-recipe")}
+                  onSwitchToRegister={handleOpenRegister}
+                  onBackHome={handleGoHome}
+                  showSharePrompt
+                />
+              ))}
+            {page === "edit-recipe" &&
+              (editableRecipe ? (
+                <RecipeFormPage
+                  key={editableRecipe.id}
+                  mode="edit"
+                  initialRecipe={editableRecipe}
+                  onSaved={handleRecipeSaved}
+                  onCancel={() => handleSelectRecipe(editableRecipe.id)}
+                />
+              ) : (
+                <HomePage onSelectRecipe={handleSelectRecipe} />
+              ))}
             {page === "login" && (
               <LoginPage
                 onSuccess={handleGoHome}
@@ -576,26 +637,6 @@ function AppContent() {
       </AppShell>
 
       <Modal
-        opened={shareModalOpen}
-        onClose={() => setShareModalOpen(false)}
-        title={t("shareModal.title")}
-      >
-        <Stack gap="md">
-          <div>
-            <Badge variant="light" color="honey" radius="xl">
-              {t("shareModal.badge")}
-            </Badge>
-          </div>
-          <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
-            {t("shareModal.description")}
-          </Text>
-          <Group justify="flex-end">
-            <Button onClick={() => setShareModalOpen(false)}>{t("shareModal.close")}</Button>
-          </Group>
-        </Stack>
-      </Modal>
-
-      <Modal
         opened={profileModalOpen}
         onClose={() => setProfileModalOpen(false)}
         title={t("profileModal.title")}
@@ -651,7 +692,9 @@ function AppContent() {
 export function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <RecipesProvider>
+        <AppContent />
+      </RecipesProvider>
     </AuthProvider>
   );
 }

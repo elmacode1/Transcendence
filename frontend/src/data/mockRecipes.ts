@@ -1,3 +1,5 @@
+import type { TFunction } from "i18next";
+
 export const CUISINES = [
   "moroccan",
   "italian",
@@ -7,8 +9,21 @@ export const CUISINES = [
   "mediterranean",
 ] as const;
 
+export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+
 export type Cuisine = (typeof CUISINES)[number];
-export type Difficulty = "easy" | "medium" | "hard";
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+export const DEFAULT_CUISINE_IMAGES: Record<Cuisine, string> = {
+  moroccan: "/images/lamb-tagine.jpg",
+  italian: "/images/cacio-e-pepe.jpg",
+  japanese: "/images/miso-ramen.jpg",
+  french: "/images/ratatouille.jpg",
+  mexican: "/images/chipotle-tacos.jpg",
+  mediterranean: "/images/shakshuka.jpg",
+};
+
+export const COMMENT_JUST_NOW_TOKEN = "__just_now__";
 
 export interface RecipeComment {
   id: string;
@@ -19,6 +34,8 @@ export interface RecipeComment {
 
 export interface Recipe {
   id: string;
+  authorId: string;
+  translationKey?: string;
   title: string;
   description: string;
   imageUrl: string;
@@ -34,9 +51,66 @@ export interface Recipe {
   initialComments: readonly RecipeComment[];
 }
 
+export interface ResolvedRecipeContent {
+  title: string;
+  description: string;
+  ingredients: readonly string[];
+  steps: readonly string[];
+  comments: readonly RecipeComment[];
+}
+
+function parseStringList(value: unknown, fallback: readonly string[]): readonly string[] {
+  if (Array.isArray(value) && value.every((item): item is string => typeof item === "string")) {
+    return value;
+  }
+  return fallback;
+}
+
+export function resolveRecipeContent(recipe: Recipe, t: TFunction): ResolvedRecipeContent {
+  const key = recipe.translationKey;
+  if (!key) {
+    return {
+      title: recipe.title,
+      description: recipe.description,
+      ingredients: recipe.ingredients,
+      steps: recipe.steps,
+      comments: recipe.initialComments.map((comment) => ({
+        ...comment,
+        createdAt:
+          comment.createdAt === COMMENT_JUST_NOW_TOKEN
+            ? t("recipe.commentJustNow")
+            : comment.createdAt,
+      })),
+    };
+  }
+
+  return {
+    title: t(`recipes.${key}.title`, { defaultValue: recipe.title }),
+    description: t(`recipes.${key}.description`, { defaultValue: recipe.description }),
+    ingredients: parseStringList(
+      t(`recipes.${key}.ingredients`, { returnObjects: true }),
+      recipe.ingredients,
+    ),
+    steps: parseStringList(t(`recipes.${key}.steps`, { returnObjects: true }), recipe.steps),
+    comments: recipe.initialComments.map((comment) => ({
+      id: comment.id,
+      authorName: comment.authorName,
+      body: t(`recipes.${key}.comments.${comment.id}.body`, { defaultValue: comment.body }),
+      createdAt:
+        comment.createdAt === COMMENT_JUST_NOW_TOKEN
+          ? t("recipe.commentJustNow")
+          : t(`recipes.${key}.comments.${comment.id}.createdAt`, {
+              defaultValue: comment.createdAt,
+            }),
+    })),
+  };
+}
+
 export const MOCK_RECIPES: readonly Recipe[] = [
   {
     id: "lamb-tagine",
+    authorId: "seed_nadia",
+    translationKey: "lamb-tagine",
     title: "Moroccan Lamb Tagine with Apricots",
     description:
       "Slow-simmered tender lamb with sweet dried apricots, toasted almonds, and warm cinnamon.",
@@ -78,6 +152,8 @@ export const MOCK_RECIPES: readonly Recipe[] = [
   },
   {
     id: "cacio-e-pepe",
+    authorId: "seed_marco",
+    translationKey: "cacio-e-pepe",
     title: "Creamy Cacio e Pepe",
     description:
       "Silky Roman pasta tossed with aged Pecorino Romano and freshly cracked black pepper.",
@@ -119,6 +195,8 @@ export const MOCK_RECIPES: readonly Recipe[] = [
   },
   {
     id: "miso-ramen",
+    authorId: "seed_kenji",
+    translationKey: "miso-ramen",
     title: "Rich Miso Ramen Bowl",
     description:
       "Savory miso broth layered with springy noodles, sweet corn, scallions, and a soft-boiled egg.",
@@ -160,6 +238,8 @@ export const MOCK_RECIPES: readonly Recipe[] = [
   },
   {
     id: "ratatouille",
+    authorId: "seed_claire",
+    translationKey: "ratatouille",
     title: "Provençal Ratatouille",
     description:
       "Roasted zucchini, eggplant, bell peppers, and ripe tomatoes infused with garlic and thyme.",
@@ -201,6 +281,8 @@ export const MOCK_RECIPES: readonly Recipe[] = [
   },
   {
     id: "chipotle-tacos",
+    authorId: "seed_mateo",
+    translationKey: "chipotle-tacos",
     title: "Smoky Chipotle Bean Tacos",
     description:
       "Warm corn tortillas filled with spiced black beans, crisp cabbage slaw, and lime crema.",
@@ -242,6 +324,8 @@ export const MOCK_RECIPES: readonly Recipe[] = [
   },
   {
     id: "shakshuka",
+    authorId: "seed_layla",
+    translationKey: "shakshuka",
     title: "Spiced Tomato Shakshuka",
     description:
       "Eggs gently poached in a bubbling skillet of cumin-scented tomatoes, peppers, and fresh herbs.",

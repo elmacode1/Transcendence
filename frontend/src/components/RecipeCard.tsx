@@ -1,6 +1,7 @@
 import { Badge, Box, Button, Card, Divider, Group, Stack, Text, Title } from "@mantine/core";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { resolveRecipeContent } from "../data/mockRecipes.ts";
 import type { Difficulty, Recipe } from "../data/mockRecipes.ts";
 
 interface RecipeCardProps {
@@ -77,8 +78,7 @@ function HeartIcon({ filled }: { filled: boolean }) {
 export function RecipeCard({ recipe, liked, onToggleLike, onSelect }: RecipeCardProps) {
   const { t } = useTranslation();
 
-  const title = t(`recipes.${recipe.id}.title`, { defaultValue: recipe.title });
-  const description = t(`recipes.${recipe.id}.description`, { defaultValue: recipe.description });
+  const { title, description } = resolveRecipeContent(recipe, t);
   const likesCount = recipe.likesCount + (liked ? 1 : 0);
 
   function handleCardKeyDown(event: KeyboardEvent<HTMLDivElement>) {

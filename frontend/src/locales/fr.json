@@ -72,11 +72,65 @@
       "oauth42Failed": "La connexion avec 42 n'a pas abouti. Veuillez réessayer."
     }
   },
-  "shareModal": {
-    "title": "Partager une recette",
-    "badge": "Prochaine étape",
-    "description": "La publication de recettes sera bientôt reliée au serveur FeedMe afin que vous puissiez envoyer vos photos de plats, vos ingrédients et vos étapes de préparation.",
-    "close": "Compris"
+  "recipeForm": {
+    "createTitle": "Partager une recette",
+    "createSubtitle": "Ajoutez vos ingrédients, vos étapes et une photo du plat pour publier sur FeedMe.",
+    "editTitle": "Modifier la recette",
+    "editSubtitle": "Mettez à jour les détails, la photo, les ingrédients ou les étapes de votre recette.",
+    "backToRecipe": "Retour à la recette",
+    "photoLabel": "Photo du plat",
+    "photoPreviewAlt": "Aperçu de la photo du plat",
+    "uploadPhoto": "Choisir une photo",
+    "replacePhoto": "Remplacer la photo",
+    "removePhoto": "Supprimer la photo",
+    "photoHint": "JPEG, PNG ou WebP jusqu'à 2 Mo. Laissez vide pour utiliser une photo adaptée à la cuisine.",
+    "addIngredient": "Ajouter un ingrédient",
+    "removeIngredient": "Supprimer l'ingrédient {{number}}",
+    "addStep": "Ajouter une étape",
+    "removeStep": "Supprimer l'étape {{number}}",
+    "cancel": "Annuler",
+    "submitCreate": "Publier la recette",
+    "submitEdit": "Enregistrer",
+    "fields": {
+      "titleLabel": "Titre de la recette",
+      "titlePlaceholder": "ex. Poulet rôti à l'ail et au citron",
+      "descriptionLabel": "Courte description",
+      "descriptionPlaceholder": "Décrivez les saveurs, la texture ou ce qui rend ce plat unique...",
+      "cuisineLabel": "Cuisine",
+      "difficultyLabel": "Difficulté",
+      "prepLabel": "Prép. (min)",
+      "cookLabel": "Cuisson (min)",
+      "servingsLabel": "Portions",
+      "ingredientPlaceholder": "Ingrédient {{number}} (ex. 2 c. à soupe d'huile d'olive)",
+      "ingredientAriaLabel": "Ingrédient {{number}}",
+      "stepPlaceholder": "Décrivez l'étape {{number}}...",
+      "stepAriaLabel": "Étape de préparation {{number}}"
+    },
+    "validation": {
+      "titleMin": "Le titre doit contenir au moins 3 caractères.",
+      "titleMax": "Le titre ne doit pas dépasser 100 caractères.",
+      "descriptionMin": "La description doit contenir au moins 10 caractères.",
+      "descriptionMax": "La description ne doit pas dépasser 300 caractères.",
+      "cuisineInvalid": "Veuillez choisir une cuisine valide.",
+      "difficultyInvalid": "Veuillez choisir un niveau de difficulté valide.",
+      "prepInvalid": "Saisissez un nombre entier de minutes.",
+      "prepRange": "Le temps de préparation doit être compris entre 1 et 600 minutes.",
+      "cookInvalid": "Saisissez un nombre entier de minutes.",
+      "cookRange": "Le temps de cuisson doit être compris entre 0 et 1440 minutes.",
+      "servingsInvalid": "Saisissez un nombre entier de portions.",
+      "servingsRange": "Le nombre de portions doit être compris entre 1 et 50.",
+      "ingredientsMin": "Ajoutez au moins un ingrédient non vide.",
+      "ingredientsMax": "Vous pouvez ajouter au maximum 30 ingrédients.",
+      "stepsMin": "Ajoutez au moins une étape de préparation non vide.",
+      "stepsMax": "Vous pouvez ajouter au maximum 30 étapes de préparation.",
+      "photoType": "Veuillez importer une image JPEG, PNG ou WebP.",
+      "photoSize": "La photo doit faire 2 Mo ou moins.",
+      "photoReadFailed": "Impossible de traiter cette image. Essayez un autre fichier."
+    },
+    "errors": {
+      "unauthorized": "Vous devez être connecté en tant qu'auteur de la recette pour effectuer cette action.",
+      "saveFailed": "Impossible d'enregistrer votre recette pour le moment. Veuillez réessayer."
+    }
   },
   "home": {
     "title": "Découvrez de délicieuses recettes",
@@ -127,7 +181,15 @@
     "commentPlaceholder": "Partagez une astuce, une variante ou votre impression sur ce plat...",
     "commentPost": "Publier le commentaire",
     "commentJustNow": "À l'instant",
-    "notFoundTitle": "Recette introuvable"
+    "notFoundTitle": "Recette introuvable",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteModal": {
+      "title": "Supprimer cette recette ?",
+      "description": "Voulez-vous vraiment supprimer « {{title}} » ? Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    }
   },
   "recipes": {
     "lamb-tagine": {

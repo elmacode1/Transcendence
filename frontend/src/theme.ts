@@ -7,8 +7,10 @@ import {
   defaultVariantColorsResolver,
   Menu,
   Modal,
+  NumberInput,
   Paper,
   PasswordInput,
+  Select,
   Text,
   Textarea,
   TextInput,
@@ -175,6 +177,26 @@ export const theme = createTheme({
         input: {
           backgroundColor: "var(--bistro-input-bg)",
           borderColor: "var(--bistro-input-border)",
+        },
+      },
+    }),
+    NumberInput: NumberInput.extend({
+      styles: {
+        input: {
+          backgroundColor: "var(--bistro-input-bg)",
+          borderColor: "var(--bistro-input-border)",
+        },
+      },
+    }),
+    Select: Select.extend({
+      styles: {
+        input: {
+          backgroundColor: "var(--bistro-input-bg)",
+          borderColor: "var(--bistro-input-border)",
+        },
+        dropdown: {
+          backgroundColor: "var(--bistro-surface)",
+          border: "var(--bistro-card-border)",
         },
       },
     }),

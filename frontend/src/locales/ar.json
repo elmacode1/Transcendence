@@ -72,11 +72,65 @@
       "oauth42Failed": "لم تكتمل عملية تسجيل الدخول عبر 42. يرجى المحاولة مجدداً."
     }
   },
-  "shareModal": {
-    "title": "مشاركة وصفة",
-    "badge": "المرحلة القادمة",
-    "description": "سيتم ربط نشر الوصفات بالخادم في المرحلة القادمة لتتمكن من رفع صور الأطباق والمكونات وخطوات التحضير مباشرة على FeedMe.",
-    "close": "حسناً"
+  "recipeForm": {
+    "createTitle": "مشاركة وصفة",
+    "createSubtitle": "أضف المكونات وخطوات التحضير وصورة الطبق لنشر وصفتك على FeedMe.",
+    "editTitle": "تعديل الوصفة",
+    "editSubtitle": "حدّث تفاصيل وصفتك أو الصورة أو المكونات أو خطوات التحضير.",
+    "backToRecipe": "العودة إلى الوصفة",
+    "photoLabel": "صورة الطبق",
+    "photoPreviewAlt": "معاينة صورة الطبق",
+    "uploadPhoto": "اختر صورة الطبق",
+    "replacePhoto": "تغيير الصورة",
+    "removePhoto": "إزالة الصورة",
+    "photoHint": "JPEG أو PNG أو WebP بحد أقصى 2 ميغابايت. اتركه فارغاً لاستخدام صورة افتراضية مناسبة للمطبخ.",
+    "addIngredient": "إضافة مكوّن",
+    "removeIngredient": "إزالة المكوّن {{number}}",
+    "addStep": "إضافة خطوة",
+    "removeStep": "إزالة الخطوة {{number}}",
+    "cancel": "إلغاء",
+    "submitCreate": "نشر الوصفة",
+    "submitEdit": "حفظ التغييرات",
+    "fields": {
+      "titleLabel": "عنوان الوصفة",
+      "titlePlaceholder": "مثال: دجاج مشوي بالثوم والليمون",
+      "descriptionLabel": "وصف مختصر",
+      "descriptionPlaceholder": "صف النكهات أو القوام أو ما يميّز هذا الطبق...",
+      "cuisineLabel": "المطبخ",
+      "difficultyLabel": "الصعوبة",
+      "prepLabel": "التحضير (د)",
+      "cookLabel": "الطهي (د)",
+      "servingsLabel": "الحصص",
+      "ingredientPlaceholder": "المكوّن {{number}} (مثال: ملعقتان كبيرتان زيت زيتون)",
+      "ingredientAriaLabel": "المكوّن {{number}}",
+      "stepPlaceholder": "اشرح الخطوة {{number}}...",
+      "stepAriaLabel": "خطوة التحضير {{number}}"
+    },
+    "validation": {
+      "titleMin": "يجب أن يتكون العنوان من 3 أحرف على الأقل.",
+      "titleMax": "يجب ألا يتجاوز العنوان 100 حرف.",
+      "descriptionMin": "يجب أن يتكون الوصف من 10 أحرف على الأقل.",
+      "descriptionMax": "يجب ألا يتجاوز الوصف 300 حرف.",
+      "cuisineInvalid": "يرجى اختيار مطبخ صحيح.",
+      "difficultyInvalid": "يرجى اختيار مستوى صعوبة صحيح.",
+      "prepInvalid": "أدخل عدداً صحيحاً من الدقائق.",
+      "prepRange": "يجب أن يكون وقت التحضير بين 1 و600 دقيقة.",
+      "cookInvalid": "أدخل عدداً صحيحاً من الدقائق.",
+      "cookRange": "يجب أن يكون وقت الطهي بين 0 و1440 دقيقة.",
+      "servingsInvalid": "أدخل عدداً صحيحاً من الحصص.",
+      "servingsRange": "يجب أن يكون عدد الحصص بين 1 و50.",
+      "ingredientsMin": "أضف مكوّناً واحداً غير فارغ على الأقل.",
+      "ingredientsMax": "يمكنك إضافة 30 مكوّناً كحد أقصى.",
+      "stepsMin": "أضف خطوة تحضير واحدة غير فارغة على الأقل.",
+      "stepsMax": "يمكنك إضافة 30 خطوة تحضير كحد أقصى.",
+      "photoType": "يرجى رفع صورة بصيغة JPEG أو PNG أو WebP.",
+      "photoSize": "يجب ألا يتجاوز حجم الصورة 2 ميغابايت.",
+      "photoReadFailed": "تعذّرت معالجة هذه الصورة. يرجى اختيار ملف آخر."
+    },
+    "errors": {
+      "unauthorized": "يجب تسجيل الدخول كصاحب الوصفة لتنفيذ هذا الإجراء.",
+      "saveFailed": "تعذّر حفظ الوصفة حالياً. يرجى المحاولة مجدداً."
+    }
   },
   "home": {
     "title": "اكتشف وصفات شهية",
@@ -127,7 +181,15 @@
     "commentPlaceholder": "شارك نصيحة أو بديلاً أو كيف كانت نتيجة الطبق...",
     "commentPost": "نشر التعليق",
     "commentJustNow": "الآن",
-    "notFoundTitle": "الوصفة غير موجودة"
+    "notFoundTitle": "الوصفة غير موجودة",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "deleteModal": {
+      "title": "حذف الوصفة؟",
+      "description": "هل أنت متأكد من رغبتك في حذف «{{title}}»؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "confirm": "حذف الوصفة"
+    }
   },
   "recipes": {
     "lamb-tagine": {

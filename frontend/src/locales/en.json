@@ -72,11 +72,65 @@
       "oauth42Failed": "42 sign-in didn't complete. Please try again."
     }
   },
-  "shareModal": {
-    "title": "Share a Recipe",
-    "badge": "Coming next",
-    "description": "Recipe publishing connects in the next milestone so you can upload dish photos, ingredients, and step-by-step instructions directly to FeedMe.",
-    "close": "Got it"
+  "recipeForm": {
+    "createTitle": "Share a Recipe",
+    "createSubtitle": "Write down your ingredients, steps, and dish photo to publish to the FeedMe table.",
+    "editTitle": "Edit Recipe",
+    "editSubtitle": "Refine your recipe details, photo, ingredients, or preparation steps.",
+    "backToRecipe": "Back to recipe",
+    "photoLabel": "Dish photo",
+    "photoPreviewAlt": "Dish photo preview",
+    "uploadPhoto": "Choose dish photo",
+    "replacePhoto": "Replace photo",
+    "removePhoto": "Remove photo",
+    "photoHint": "JPEG, PNG, or WebP up to 2 MB. Leave empty to use a curated cuisine photo.",
+    "addIngredient": "Add ingredient",
+    "removeIngredient": "Remove ingredient {{number}}",
+    "addStep": "Add step",
+    "removeStep": "Remove step {{number}}",
+    "cancel": "Cancel",
+    "submitCreate": "Publish Recipe",
+    "submitEdit": "Save Changes",
+    "fields": {
+      "titleLabel": "Recipe title",
+      "titlePlaceholder": "e.g. Roasted Garlic Lemon Chicken",
+      "descriptionLabel": "Short description",
+      "descriptionPlaceholder": "Describe the flavors, texture, or what makes this dish special...",
+      "cuisineLabel": "Cuisine",
+      "difficultyLabel": "Difficulty",
+      "prepLabel": "Prep (min)",
+      "cookLabel": "Cook (min)",
+      "servingsLabel": "Servings",
+      "ingredientPlaceholder": "Ingredient {{number}} (e.g. 2 tbsp olive oil)",
+      "ingredientAriaLabel": "Ingredient {{number}}",
+      "stepPlaceholder": "Describe step {{number}}...",
+      "stepAriaLabel": "Preparation step {{number}}"
+    },
+    "validation": {
+      "titleMin": "Title must be at least 3 characters.",
+      "titleMax": "Title must be at most 100 characters.",
+      "descriptionMin": "Description must be at least 10 characters.",
+      "descriptionMax": "Description must be at most 300 characters.",
+      "cuisineInvalid": "Please choose a valid cuisine.",
+      "difficultyInvalid": "Please choose a valid difficulty level.",
+      "prepInvalid": "Enter a whole number of minutes.",
+      "prepRange": "Prep time must be between 1 and 600 minutes.",
+      "cookInvalid": "Enter a whole number of minutes.",
+      "cookRange": "Cook time must be between 0 and 1440 minutes.",
+      "servingsInvalid": "Enter a whole number of servings.",
+      "servingsRange": "Servings must be between 1 and 50.",
+      "ingredientsMin": "Add at least one non-empty ingredient.",
+      "ingredientsMax": "You can add at most 30 ingredients.",
+      "stepsMin": "Add at least one non-empty preparation step.",
+      "stepsMax": "You can add at most 30 preparation steps.",
+      "photoType": "Please upload a JPEG, PNG, or WebP image.",
+      "photoSize": "Photo must be 2 MB or smaller.",
+      "photoReadFailed": "Could not process this image. Please try another file."
+    },
+    "errors": {
+      "unauthorized": "You must be signed in as the recipe owner to perform this action.",
+      "saveFailed": "Could not save your recipe right now. Please try again."
+    }
   },
   "home": {
     "title": "Discover delicious recipes",
@@ -127,7 +181,15 @@
     "commentPlaceholder": "Share a kitchen tip, substitution, or how the dish turned out...",
     "commentPost": "Post comment",
     "commentJustNow": "Just now",
-    "notFoundTitle": "Recipe not found"
+    "notFoundTitle": "Recipe not found",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteModal": {
+      "title": "Delete recipe?",
+      "description": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete recipe"
+    }
   },
   "recipes": {
     "lamb-tagine": {
