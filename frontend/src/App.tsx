@@ -3,15 +3,12 @@ import {
   Anchor,
   AppShell,
   Avatar,
-  Badge,
   Box,
   Button,
   Container,
   Group,
   Indicator,
   Menu,
-  Modal,
-  Stack,
   Text,
   UnstyledButton,
   useComputedColorScheme,
@@ -22,19 +19,29 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiHealthBadge } from "./components/ApiHealthBadge.tsx";
 import { AuthProvider, useAuth } from "./context/AuthContext.tsx";
+import { FriendsProvider } from "./context/FriendsContext.tsx";
 import { RecipesProvider, useRecipes } from "./context/RecipesContext.tsx";
 import { SUPPORTED_LANGUAGES, isRtlLanguage } from "./i18n.ts";
 import type { SupportedLanguage } from "./i18n.ts";
 import { HomePage } from "./pages/HomePage.tsx";
 import { LoginPage } from "./pages/LoginPage.tsx";
 import { PrivacyPage } from "./pages/PrivacyPage.tsx";
+import { ProfilePage } from "./pages/ProfilePage.tsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.tsx";
 import { RecipeFormPage } from "./pages/RecipeFormPage.tsx";
 import { RegisterPage } from "./pages/RegisterPage.tsx";
 import { TermsPage } from "./pages/TermsPage.tsx";
 
 type Page =
-  "home" | "recipe" | "create-recipe" | "edit-recipe" | "privacy" | "terms" | "login" | "register";
+  | "home"
+  | "recipe"
+  | "create-recipe"
+  | "edit-recipe"
+  | "profile"
+  | "privacy"
+  | "terms"
+  | "login"
+  | "register";
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: "EN",
@@ -193,7 +200,6 @@ function AppContent() {
   const [page, setPage] = useState<Page>("home");
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
   const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null);
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [loginSharePrompt, setLoginSharePrompt] = useState(false);
 
   const activeLanguage = toSupportedLanguage(i18n.language);
@@ -252,6 +258,17 @@ function AppContent() {
     setPage("register");
   }
 
+  function handleOpenProfile() {
+    if (!user) {
+      handleOpenLogin(false);
+      return;
+    }
+    setSelectedRecipeId(null);
+    setEditingRecipeId(null);
+    setLoginSharePrompt(false);
+    setPage("profile");
+  }
+
   function handleShareClick() {
     if (!user) {
       handleOpenLogin(true);
@@ -292,9 +309,8 @@ function AppContent() {
 
   async function handleLogout() {
     await logout();
-    setProfileModalOpen(false);
     setEditingRecipeId(null);
-    if (page === "create-recipe" || page === "edit-recipe") {
+    if (page === "create-recipe" || page === "edit-recipe" || page === "profile") {
       setSelectedRecipeId(null);
       setPage("home");
     }
@@ -474,7 +490,7 @@ function AppContent() {
 
                     <Menu.Divider />
 
-                    <Menu.Item leftSection={<UserIcon />} onClick={() => setProfileModalOpen(true)}>
+                    <Menu.Item leftSection={<UserIcon />} onClick={handleOpenProfile}>
                       {t("nav.profile")}
                     </Menu.Item>
 
@@ -566,6 +582,16 @@ function AppContent() {
               ) : (
                 <HomePage onSelectRecipe={handleSelectRecipe} />
               ))}
+            {page === "profile" &&
+              (user ? (
+                <ProfilePage
+                  onSelectRecipe={handleSelectRecipe}
+                  onShareRecipe={handleShareClick}
+                  onBackHome={handleGoHome}
+                />
+              ) : (
+                <HomePage onSelectRecipe={handleSelectRecipe} />
+              ))}
             {page === "login" && (
               <LoginPage
                 onSuccess={handleGoHome}
@@ -635,56 +661,6 @@ function AppContent() {
           </Box>
         </AppShell.Main>
       </AppShell>
-
-      <Modal
-        opened={profileModalOpen}
-        onClose={() => setProfileModalOpen(false)}
-        title={t("profileModal.title")}
-      >
-        <Stack gap="md">
-          <div>
-            <Badge variant="light" color="sage" radius="xl">
-              {t("profileModal.badge")}
-            </Badge>
-          </div>
-          {user && (
-            <Group gap="sm" wrap="nowrap">
-              <Indicator
-                color="sage"
-                size={9}
-                offset={3}
-                position="bottom-end"
-                withBorder
-                disabled={!user.isOnline}
-              >
-                <Avatar
-                  src={user.avatarUrl}
-                  alt={user.displayName}
-                  size={44}
-                  radius="xl"
-                  color="honey"
-                >
-                  {getUserInitials(user.displayName)}
-                </Avatar>
-              </Indicator>
-              <Box style={{ minWidth: 0 }}>
-                <Text fw={600} size="sm" truncate>
-                  {user.displayName}
-                </Text>
-                <Text size="xs" c="dimmed" truncate>
-                  @{user.username} · {user.email}
-                </Text>
-              </Box>
-            </Group>
-          )}
-          <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
-            {t("profileModal.description")}
-          </Text>
-          <Group justify="flex-end">
-            <Button onClick={() => setProfileModalOpen(false)}>{t("profileModal.close")}</Button>
-          </Group>
-        </Stack>
-      </Modal>
     </>
   );
 }
@@ -693,7 +669,9 @@ export function App() {
   return (
     <AuthProvider>
       <RecipesProvider>
-        <AppContent />
+        <FriendsProvider>
+          <AppContent />
+        </FriendsProvider>
       </RecipesProvider>
     </AuthProvider>
   );

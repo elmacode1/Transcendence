@@ -11,6 +11,7 @@ import {
   Paper,
   PasswordInput,
   Select,
+  Tabs,
   Text,
   Textarea,
   TextInput,
@@ -221,6 +222,29 @@ export const theme = createTheme({
       defaultProps: {
         autoContrast: true,
         radius: "xl",
+      },
+    }),
+    Tabs: Tabs.extend({
+      defaultProps: {
+        color: "honey",
+        radius: "md",
+      },
+      styles: {
+        list: {
+          borderColor: "var(--mantine-color-default-border)",
+          flexWrap: "nowrap",
+          overflowX: "auto",
+          scrollbarWidth: "none",
+          gap: "0.25rem",
+        },
+        tab: {
+          fontWeight: 500,
+          whiteSpace: "nowrap",
+          flexShrink: 0,
+          paddingInline: "0.625rem",
+          paddingBlock: "0.625rem",
+          fontSize: "0.875rem",
+        },
       },
     }),
   },

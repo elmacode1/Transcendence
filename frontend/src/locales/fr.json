@@ -17,11 +17,73 @@
     "profile": "Profil",
     "logOut": "Déconnexion"
   },
-  "profileModal": {
-    "title": "Votre profil",
-    "badge": "Disponible à l'étape 3",
-    "description": "Votre profil complet de cuisinier, vos recettes enregistrées, votre photo de profil et vos amis arriveront lors de l'étape 3.",
-    "close": "Fermer"
+  "profile": {
+    "noBio": "Ajoutez une courte bio pour partager ce que vous aimez cuisiner.",
+    "editButton": "Modifier le profil",
+    "exploreRecipes": "Découvrir les recettes",
+    "stats": {
+      "recipes": "Recettes",
+      "liked": "Aimées",
+      "friends": "Amis"
+    },
+    "tabs": {
+      "myRecipes": "Mes recettes",
+      "likedRecipes": "Recettes aimées",
+      "friends": "Amis"
+    },
+    "emptyMyRecipesTitle": "Aucune recette publiée",
+    "emptyMyRecipesDescription": "Partagez votre plat maison préféré pour commencer votre carnet de recettes.",
+    "emptyLikedTitle": "Aucune recette aimée",
+    "emptyLikedDescription": "Cliquez sur le cœur d'une recette qui vous plaît pour la retrouver facilement ici.",
+    "editModal": {
+      "title": "Modifier le profil",
+      "avatarLabel": "Photo de profil",
+      "uploadAvatar": "Choisir une photo",
+      "changeAvatar": "Changer la photo",
+      "removeAvatar": "Supprimer",
+      "avatarHint": "JPEG, PNG ou WebP jusqu'à 2 Mo.",
+      "displayNameLabel": "Nom affiché",
+      "displayNamePlaceholder": "Votre nom en cuisine",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Parlez de vos cuisines préférées, plats fétiches ou style culinaire...",
+      "bioCounter": "{{current}} / {{max}}",
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "validation": {
+      "displayNameMin": "Le nom affiché doit contenir au moins 2 caractères.",
+      "displayNameMax": "Le nom affiché ne doit pas dépasser 50 caractères.",
+      "bioMax": "La bio ne doit pas dépasser 160 caractères."
+    }
+  },
+  "friends": {
+    "incomingBadgeAria": "{{count}} demandes d'amis en attente",
+    "pendingTitle": "Demandes en attente",
+    "incomingSubtitle": "Demandes reçues",
+    "outgoingSubtitle": "Demandes envoyées",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "requestSentBadge": "En attente",
+    "cancelRequest": "Annuler",
+    "myFriendsTitle": "Mes amis",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "remove": "Retirer",
+    "emptyFriends": "Vous n'avez pas encore d'amis. Recherchez d'autres cuisiniers ci-dessous pour vous connecter.",
+    "findCooksTitle": "Trouver des cuisiniers",
+    "searchPlaceholder": "Rechercher par nom ou @identifiant...",
+    "searchLabel": "Rechercher des cuisiniers de la communauté",
+    "addFriend": "Ajouter",
+    "noSearchResults": "Aucun cuisinier ne correspond à votre recherche.",
+    "allConnected": "Vous êtes déjà connecté avec tous les cuisiniers de la communauté.",
+    "bios": {
+      "seed_nadia": "Classiques marocains mijotés, épices douces et recettes de famille.",
+      "seed_marco": "Puriste des pâtes romaines, fan de poivre concassé et de Pecorino affiné.",
+      "seed_kenji": "Bouillons mijotés, mélanges de miso et quête de l'œuf mollet parfait.",
+      "seed_claire": "Légumes de Provence de saison, thym frais et pain au levain doré.",
+      "seed_mateo": "Tortillas de maïs chaudes, salsas fumées au chipotle et salades croquantes.",
+      "seed_layla": "Poêlées méditerranéennes, cumin torréfié et assiettes à partager."
+    }
   },
   "auth": {
     "orDivider": "ou",

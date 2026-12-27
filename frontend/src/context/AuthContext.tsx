@@ -1,7 +1,12 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { authUserSchema } from "../schemas/authSchemas.ts";
-import type { AuthUser, LoginPayload, RegisterPayload } from "../types/auth.ts";
+import type {
+  AuthUser,
+  LoginPayload,
+  ProfileUpdatePayload,
+  RegisterPayload,
+} from "../types/auth.ts";
 
 const AUTH_STORAGE_KEY = "feedme.auth.user";
 const MOCK_AUTH_DELAY_MS = 450;
@@ -12,6 +17,7 @@ export interface AuthContextValue {
   login: (payload: LoginPayload) => Promise<AuthUser>;
   register: (payload: RegisterPayload) => Promise<AuthUser>;
   loginWith42: () => Promise<AuthUser>;
+  updateProfile: (updates: ProfileUpdatePayload) => AuthUser | null;
   logout: () => Promise<void>;
 }
 
@@ -47,7 +53,14 @@ function writeStoredUser(user: AuthUser | null): void {
       window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
     }
   } catch {
-    // Ignore storage quota or private-browsing errors in mock mode.
+    // Guard QuotaExceededError or private-browsing storage restrictions gracefully.
+    if (user !== null && user.avatarUrl?.startsWith("data:")) {
+      try {
+        window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ ...user, avatarUrl: null }));
+      } catch {
+        // Keep in-memory state working even when localStorage is unavailable.
+      }
+    }
   }
 }
 
@@ -155,6 +168,27 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return nextUser;
   }, []);
 
+  const updateProfile = useCallback(
+    (updates: ProfileUpdatePayload): AuthUser | null => {
+      // TODO: replace with real /api/users/me call
+      if (!user) return null;
+
+      const trimmedDisplayName = updates.displayName.trim();
+      const trimmedBio = updates.bio.trim();
+      const nextUser: AuthUser = {
+        ...user,
+        displayName: trimmedDisplayName.length > 0 ? trimmedDisplayName : user.displayName,
+        bio: trimmedBio.length > 0 ? trimmedBio : undefined,
+        avatarUrl: updates.avatarUrl,
+      };
+
+      writeStoredUser(nextUser);
+      setUser(nextUser);
+      return nextUser;
+    },
+    [user],
+  );
+
   const logout = useCallback(async (): Promise<void> => {
     // TODO: replace with real /api/auth/logout call
     writeStoredUser(null);
@@ -168,9 +202,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
       login,
       register,
       loginWith42,
+      updateProfile,
       logout,
     }),
-    [user, login, register, loginWith42, logout],
+    [user, login, register, loginWith42, updateProfile, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

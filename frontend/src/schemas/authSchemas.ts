@@ -11,6 +11,7 @@ export const authUserSchema: z.ZodType<AuthUser> = z.object({
   username: z.string().min(1),
   email: z.email(),
   displayName: z.string().min(1),
+  bio: z.string().optional(),
   avatarUrl: z.string().nullable(),
   isOnline: z.boolean(),
 });

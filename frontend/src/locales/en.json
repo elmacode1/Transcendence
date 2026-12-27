@@ -17,11 +17,73 @@
     "profile": "Profile",
     "logOut": "Log out"
   },
-  "profileModal": {
-    "title": "Your Profile",
-    "badge": "Coming in Milestone 3",
-    "description": "Your full cook profile, saved recipes, avatar upload, and friends list will arrive in Milestone 3.",
-    "close": "Close"
+  "profile": {
+    "noBio": "Add a short bio to tell other home cooks what you love making.",
+    "editButton": "Edit Profile",
+    "exploreRecipes": "Explore recipes",
+    "stats": {
+      "recipes": "Recipes",
+      "liked": "Liked",
+      "friends": "Friends"
+    },
+    "tabs": {
+      "myRecipes": "My Recipes",
+      "likedRecipes": "Liked Recipes",
+      "friends": "Friends"
+    },
+    "emptyMyRecipesTitle": "No recipes shared yet",
+    "emptyMyRecipesDescription": "Publish your favorite home-cooked dish to build your personal recipe book.",
+    "emptyLikedTitle": "No liked recipes yet",
+    "emptyLikedDescription": "Tap the heart on any recipe you love to keep it handy here.",
+    "editModal": {
+      "title": "Edit Profile",
+      "avatarLabel": "Profile photo",
+      "uploadAvatar": "Upload photo",
+      "changeAvatar": "Change photo",
+      "removeAvatar": "Remove photo",
+      "avatarHint": "JPEG, PNG, or WebP up to 2 MB.",
+      "displayNameLabel": "Display name",
+      "displayNamePlaceholder": "Your name in the kitchen",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Share your favorite cuisines, go-to dishes, or cooking style...",
+      "bioCounter": "{{current}} / {{max}}",
+      "cancel": "Cancel",
+      "save": "Save changes"
+    },
+    "validation": {
+      "displayNameMin": "Display name must be at least 2 characters.",
+      "displayNameMax": "Display name must be at most 50 characters.",
+      "bioMax": "Bio must be at most 160 characters."
+    }
+  },
+  "friends": {
+    "incomingBadgeAria": "{{count}} pending friend requests",
+    "pendingTitle": "Pending Requests",
+    "incomingSubtitle": "Incoming requests",
+    "outgoingSubtitle": "Sent requests",
+    "accept": "Accept",
+    "decline": "Decline",
+    "requestSentBadge": "Pending",
+    "cancelRequest": "Cancel",
+    "myFriendsTitle": "My Friends",
+    "online": "Online",
+    "offline": "Offline",
+    "remove": "Remove",
+    "emptyFriends": "You haven't connected with any cooks yet. Search the community below to add friends.",
+    "findCooksTitle": "Find Cooks",
+    "searchPlaceholder": "Search cooks by name or @username...",
+    "searchLabel": "Search community cooks",
+    "addFriend": "Add Friend",
+    "noSearchResults": "No cooks match your search.",
+    "allConnected": "You're already connected with everyone in the kitchen.",
+    "bios": {
+      "seed_nadia": "Slow-simmered Moroccan classics, warm spices, and family table stories.",
+      "seed_marco": "Roman pasta purist obsessed with bronze-die noodles and cracked black pepper.",
+      "seed_kenji": "Simmering rich broths, balancing miso blends, and chasing the perfect soft egg.",
+      "seed_claire": "Seasonal Provençal vegetables, fragrant thyme, and crusty sourdough loaves.",
+      "seed_mateo": "Warm corn tortillas, smoky chipotle salsas, and bright weeknight slaws.",
+      "seed_layla": "Mediterranean brunch skillets, toasted cumin, and sharing plates with friends."
+    }
   },
   "auth": {
     "orDivider": "or",

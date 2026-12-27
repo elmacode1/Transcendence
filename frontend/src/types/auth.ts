@@ -3,8 +3,15 @@ export interface AuthUser {
   username: string;
   email: string;
   displayName: string;
+  bio?: string;
   avatarUrl: string | null;
   isOnline: boolean;
+}
+
+export interface ProfileUpdatePayload {
+  displayName: string;
+  bio: string;
+  avatarUrl: string | null;
 }
 
 export interface LoginPayload {
