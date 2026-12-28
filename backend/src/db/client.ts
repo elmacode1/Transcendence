@@ -10,3 +10,10 @@ export const pool = new pg.Pool({
 pool.on("error", (error) => {
   console.error("Idle database connection lost:", error.message);
 });
+
+export function query<T extends pg.QueryResultRow = pg.QueryResultRow>(
+  text: string,
+  params?: readonly unknown[],
+): Promise<pg.QueryResult<T>> {
+  return pool.query<T>(text, params ? [...params] : undefined);
+}
