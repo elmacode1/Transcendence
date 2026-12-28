@@ -2,6 +2,7 @@ import { healthResponseSchema } from "@feedme/shared";
 import { Badge } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { apiGet } from "../api/client.ts";
 
 type ApiStatus = "checking" | "online" | "offline";
 
@@ -24,12 +25,8 @@ export function ApiHealthBadge() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("/api/health", { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Health request failed");
-        return response.json();
-      })
-      .then((json: unknown) => {
+    apiGet<unknown>("/health", { signal: controller.signal })
+      .then((json) => {
         const health = healthResponseSchema.parse(json);
         setStatus(health.status === "ok" ? "online" : "offline");
       })
