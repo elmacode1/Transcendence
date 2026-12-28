@@ -1,0 +1,472 @@
+{
+  "app": {
+    "name": "FeedMe",
+    "tagline": "Des recettes maison partagées par notre communauté"
+  },
+  "nav": {
+    "home": "Recettes",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "backHome": "Retour aux recettes",
+    "languageLabel": "Choisir la langue",
+    "shareRecipe": "+ Partager",
+    "switchToLight": "Passer en mode clair",
+    "switchToDark": "Passer en mode sombre",
+    "logIn": "Connexion",
+    "accountMenu": "Menu du compte",
+    "profile": "Profil",
+    "logOut": "Déconnexion"
+  },
+  "profile": {
+    "noBio": "Ajoutez une courte bio pour partager ce que vous aimez cuisiner.",
+    "editButton": "Modifier le profil",
+    "exploreRecipes": "Découvrir les recettes",
+    "stats": {
+      "recipes": "Recettes",
+      "liked": "Aimées",
+      "friends": "Amis"
+    },
+    "tabs": {
+      "myRecipes": "Mes recettes",
+      "likedRecipes": "Recettes aimées",
+      "friends": "Amis"
+    },
+    "emptyMyRecipesTitle": "Aucune recette publiée",
+    "emptyMyRecipesDescription": "Partagez votre plat maison préféré pour commencer votre carnet de recettes.",
+    "emptyLikedTitle": "Aucune recette aimée",
+    "emptyLikedDescription": "Cliquez sur le cœur d'une recette qui vous plaît pour la retrouver facilement ici.",
+    "editModal": {
+      "title": "Modifier le profil",
+      "avatarLabel": "Photo de profil",
+      "uploadAvatar": "Choisir une photo",
+      "changeAvatar": "Changer la photo",
+      "removeAvatar": "Supprimer",
+      "avatarHint": "JPEG, PNG ou WebP jusqu'à 2 Mo.",
+      "displayNameLabel": "Nom affiché",
+      "displayNamePlaceholder": "Votre nom en cuisine",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Parlez de vos cuisines préférées, plats fétiches ou style culinaire...",
+      "bioCounter": "{{current}} / {{max}}",
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "validation": {
+      "displayNameMin": "Le nom affiché doit contenir au moins 2 caractères.",
+      "displayNameMax": "Le nom affiché ne doit pas dépasser 50 caractères.",
+      "bioMax": "La bio ne doit pas dépasser 160 caractères."
+    }
+  },
+  "friends": {
+    "incomingBadgeAria": "{{count}} demandes d'amis en attente",
+    "pendingTitle": "Demandes en attente",
+    "incomingSubtitle": "Demandes reçues",
+    "outgoingSubtitle": "Demandes envoyées",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "requestSentBadge": "En attente",
+    "cancelRequest": "Annuler",
+    "myFriendsTitle": "Mes amis",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "remove": "Retirer",
+    "emptyFriends": "Vous n'avez pas encore d'amis. Recherchez d'autres cuisiniers ci-dessous pour vous connecter.",
+    "findCooksTitle": "Trouver des cuisiniers",
+    "searchPlaceholder": "Rechercher par nom ou @identifiant...",
+    "searchLabel": "Rechercher des cuisiniers de la communauté",
+    "addFriend": "Ajouter",
+    "noSearchResults": "Aucun cuisinier ne correspond à votre recherche.",
+    "allConnected": "Vous êtes déjà connecté avec tous les cuisiniers de la communauté.",
+    "bios": {
+      "seed_nadia": "Classiques marocains mijotés, épices douces et recettes de famille.",
+      "seed_marco": "Puriste des pâtes romaines, fan de poivre concassé et de Pecorino affiné.",
+      "seed_kenji": "Bouillons mijotés, mélanges de miso et quête de l'œuf mollet parfait.",
+      "seed_claire": "Légumes de Provence de saison, thym frais et pain au levain doré.",
+      "seed_mateo": "Tortillas de maïs chaudes, salsas fumées au chipotle et salades croquantes.",
+      "seed_layla": "Poêlées méditerranéennes, cumin torréfié et assiettes à partager."
+    }
+  },
+  "auth": {
+    "orDivider": "ou",
+    "continueWith42": "Continuer avec 42",
+    "togglePasswordVisibility": "Afficher ou masquer le mot de passe",
+    "fields": {
+      "usernameLabel": "Nom d'utilisateur",
+      "usernamePlaceholder": "chef_amira",
+      "emailLabel": "Adresse e-mail",
+      "emailPlaceholder": "vous@exemple.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Saisissez votre mot de passe",
+      "passwordHint": "Au moins 8 caractères avec une lettre et un chiffre",
+      "confirmPasswordLabel": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Saisissez à nouveau votre mot de passe"
+    },
+    "login": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous pour enregistrer vos favoris, commenter et partager vos plats.",
+      "sharePrompt": "Connectez-vous pour partager vos recettes avec la communauté FeedMe.",
+      "submit": "Se connecter",
+      "noAccount": "Nouveau sur FeedMe ?",
+      "switchToRegister": "Créer un compte"
+    },
+    "register": {
+      "title": "Rejoignez la cuisine",
+      "subtitle": "Créez votre compte FeedMe pour publier vos recettes et échanger avec d'autres passionnés.",
+      "acceptTerms": "J'accepte les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>",
+      "oauth42ConsentNotice": "En continuant avec 42, vous acceptez nos <terms>Conditions d'utilisation</terms> et notre <privacy>Politique de confidentialité</privacy>.",
+      "submit": "Créer un compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "switchToLogin": "Se connecter"
+    },
+    "validation": {
+      "usernameMin": "Le nom d'utilisateur doit contenir au moins 3 caractères.",
+      "usernameMax": "Le nom d'utilisateur ne doit pas dépasser 20 caractères.",
+      "usernamePattern": "Utilisez uniquement des lettres, des chiffres et des tirets bas.",
+      "emailRequired": "L'adresse e-mail est requise.",
+      "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+      "passwordRequired": "Le mot de passe est requis.",
+      "passwordMin": "Le mot de passe doit contenir au moins 8 caractères.",
+      "passwordLetter": "Le mot de passe doit contenir au moins une lettre.",
+      "passwordNumber": "Le mot de passe doit contenir au moins un chiffre.",
+      "confirmPasswordRequired": "Veuillez confirmer votre mot de passe.",
+      "confirmPasswordMatch": "Les mots de passe ne correspondent pas.",
+      "acceptTermsRequired": "Veuillez accepter les Conditions d'utilisation et la Politique de confidentialité pour continuer."
+    },
+    "errors": {
+      "loginFailed": "Impossible de vous connecter. Vérifiez vos identifiants et réessayez.",
+      "registerFailed": "Impossible de créer votre compte pour le moment. Veuillez réessayer.",
+      "oauth42Failed": "La connexion avec 42 n'a pas abouti. Veuillez réessayer."
+    }
+  },
+  "recipeForm": {
+    "createTitle": "Partager une recette",
+    "createSubtitle": "Ajoutez vos ingrédients, vos étapes et une photo du plat pour publier sur FeedMe.",
+    "editTitle": "Modifier la recette",
+    "editSubtitle": "Mettez à jour les détails, la photo, les ingrédients ou les étapes de votre recette.",
+    "backToRecipe": "Retour à la recette",
+    "photoLabel": "Photo du plat",
+    "photoPreviewAlt": "Aperçu de la photo du plat",
+    "uploadPhoto": "Choisir une photo",
+    "replacePhoto": "Remplacer la photo",
+    "removePhoto": "Supprimer la photo",
+    "photoHint": "JPEG, PNG ou WebP jusqu'à 2 Mo. Laissez vide pour utiliser une photo adaptée à la cuisine.",
+    "addIngredient": "Ajouter un ingrédient",
+    "removeIngredient": "Supprimer l'ingrédient {{number}}",
+    "addStep": "Ajouter une étape",
+    "removeStep": "Supprimer l'étape {{number}}",
+    "cancel": "Annuler",
+    "submitCreate": "Publier la recette",
+    "submitEdit": "Enregistrer",
+    "fields": {
+      "titleLabel": "Titre de la recette",
+      "titlePlaceholder": "ex. Poulet rôti à l'ail et au citron",
+      "descriptionLabel": "Courte description",
+      "descriptionPlaceholder": "Décrivez les saveurs, la texture ou ce qui rend ce plat unique...",
+      "cuisineLabel": "Cuisine",
+      "difficultyLabel": "Difficulté",
+      "prepLabel": "Prép. (min)",
+      "cookLabel": "Cuisson (min)",
+      "servingsLabel": "Portions",
+      "ingredientPlaceholder": "Ingrédient {{number}} (ex. 2 c. à soupe d'huile d'olive)",
+      "ingredientAriaLabel": "Ingrédient {{number}}",
+      "stepPlaceholder": "Décrivez l'étape {{number}}...",
+      "stepAriaLabel": "Étape de préparation {{number}}"
+    },
+    "validation": {
+      "titleMin": "Le titre doit contenir au moins 3 caractères.",
+      "titleMax": "Le titre ne doit pas dépasser 100 caractères.",
+      "descriptionMin": "La description doit contenir au moins 10 caractères.",
+      "descriptionMax": "La description ne doit pas dépasser 300 caractères.",
+      "cuisineInvalid": "Veuillez choisir une cuisine valide.",
+      "difficultyInvalid": "Veuillez choisir un niveau de difficulté valide.",
+      "prepInvalid": "Saisissez un nombre entier de minutes.",
+      "prepRange": "Le temps de préparation doit être compris entre 1 et 600 minutes.",
+      "cookInvalid": "Saisissez un nombre entier de minutes.",
+      "cookRange": "Le temps de cuisson doit être compris entre 0 et 1440 minutes.",
+      "servingsInvalid": "Saisissez un nombre entier de portions.",
+      "servingsRange": "Le nombre de portions doit être compris entre 1 et 50.",
+      "ingredientsMin": "Ajoutez au moins un ingrédient non vide.",
+      "ingredientsMax": "Vous pouvez ajouter au maximum 30 ingrédients.",
+      "stepsMin": "Ajoutez au moins une étape de préparation non vide.",
+      "stepsMax": "Vous pouvez ajouter au maximum 30 étapes de préparation.",
+      "photoType": "Veuillez importer une image JPEG, PNG ou WebP.",
+      "photoSize": "La photo doit faire 2 Mo ou moins.",
+      "photoReadFailed": "Impossible de traiter cette image. Essayez un autre fichier."
+    },
+    "errors": {
+      "unauthorized": "Vous devez être connecté en tant qu'auteur de la recette pour effectuer cette action.",
+      "saveFailed": "Impossible d'enregistrer votre recette pour le moment. Veuillez réessayer."
+    }
+  },
+  "home": {
+    "title": "Découvrez de délicieuses recettes",
+    "subtitle": "Parcourez des plats chaleureux préparés par des passionnés de cuisine du monde entier.",
+    "searchPlaceholder": "Rechercher une recette, un ingrédient ou un auteur...",
+    "searchLabel": "Rechercher des recettes",
+    "cuisineFilterLabel": "Filtrer par cuisine",
+    "allCuisines": "Toutes les cuisines",
+    "resultsCount": "{{count}} recettes trouvées",
+    "emptyTitle": "Aucune recette trouvée",
+    "emptyDescription": "Essayez un autre mot-clé ou réinitialisez le filtre de cuisine.",
+    "clearFilters": "Réinitialiser les filtres"
+  },
+  "cuisines": {
+    "moroccan": "Marocaine",
+    "italian": "Italienne",
+    "japanese": "Japonaise",
+    "french": "Française",
+    "mexican": "Mexicaine",
+    "mediterranean": "Méditerranéenne"
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile"
+  },
+  "recipe": {
+    "prep": "Prép.",
+    "cook": "Cuisson",
+    "total": "Total",
+    "minutes": "{{count}} min",
+    "servingsLabel": "Portions",
+    "servings": "{{count}} portions",
+    "by": "Par {{author}}",
+    "like": "Aimer la recette",
+    "unlike": "Ne plus aimer la recette",
+    "openDetail": "Ouvrir la recette : {{title}}",
+    "ingredientsTitle": "Ingrédients",
+    "ingredientsProgress": "{{checked}} sur {{total}} prêts",
+    "stepsTitle": "Étapes de préparation",
+    "stepLabel": "Étape {{number}}",
+    "commentsTitle": "Notes de la communauté",
+    "commentsCount": "{{count}} commentaires",
+    "commentAuthorLabel": "Votre prénom (optionnel)",
+    "commentAuthorPlaceholder": "Cuisinier maison",
+    "commentDefaultAuthor": "Cuisinier invité",
+    "commentLabel": "Ajouter un commentaire",
+    "commentPlaceholder": "Partagez une astuce, une variante ou votre impression sur ce plat...",
+    "commentPost": "Publier le commentaire",
+    "commentJustNow": "À l'instant",
+    "notFoundTitle": "Recette introuvable",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteModal": {
+      "title": "Supprimer cette recette ?",
+      "description": "Voulez-vous vraiment supprimer « {{title}} » ? Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    }
+  },
+  "recipes": {
+    "lamb-tagine": {
+      "title": "Tajine d'agneau aux abricots",
+      "description": "Agneau fondant mijoté doucement avec des abricots secs, des amandes grillées et de la cannelle.",
+      "ingredients": [
+        "800 g d'épaule d'agneau coupée en morceaux",
+        "150 g d'abricots secs coupés en deux",
+        "2 oignons jaunes finement émincés",
+        "1 c. à café de cannelle, 1 c. à café de gingembre et une pincée de safran",
+        "50 g d'amandes mondées et dorées à la poêle"
+      ],
+      "steps": [
+        "Saisissez les morceaux d'agneau dans l'huile d'olive à feu vif jusqu'à ce qu'ils soient bien dorés.",
+        "Ajoutez les oignons, l'ail, la cannelle, le gingembre et le safran, puis mélangez jusqu'à ce que les épices embaument.",
+        "Mouillez à hauteur avec du bouillon chaud, couvrez hermétiquement et laissez mijoter 70 minutes à feu doux.",
+        "Incorporez les abricots pour les 20 dernières minutes, puis garnissez d'amandes grillées et de coriandre fraîche."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Une cuillère de miel de fleur d'oranger en fin de cuisson donne une brillance incroyable à la sauce.",
+          "createdAt": "Il y a 2 heures"
+        },
+        "c2": {
+          "body": "Préparé dans une cocotte en fonte faute de tajine en terre cuite : la viande était ultra fondante.",
+          "createdAt": "Hier"
+        }
+      }
+    },
+    "cacio-e-pepe": {
+      "title": "Cacio e Pepe crémeux",
+      "description": "Pâtes romaines soyeuses enrobées de Pecorino Romano affiné et de poivre noir fraîchement moulu.",
+      "ingredients": [
+        "220 g de tonnarelli ou spaghetti tréfilés au bronze",
+        "100 g de Pecorino Romano affiné, finement râpé",
+        "2 c. à café de grains de poivre noir concassés",
+        "1 c. à soupe de beurre doux ou d'huile d'olive vierge extra",
+        "150 ml d'eau de cuisson des pâtes riche en amidon"
+      ],
+      "steps": [
+        "Faites cuire les pâtes dans une eau légèrement salée juste avant al dente en réservant une louche d'eau de cuisson.",
+        "Faites torréfier le poivre noir concassé 45 secondes à sec dans une grande poêle jusqu'à ce qu'il libère ses arômes.",
+        "Mélangez le Pecorino râpé avec un peu d'eau de cuisson tiède dans un bol pour former une crème lisse.",
+        "Transférez les pâtes dans la poêle hors du feu et enrobez-les avec la crème de fromage et un filet d'eau jusqu'à obtenir une sauce nappante."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Retirer la poêle du feu avant d'incorporer la pâte de Pecorino a évité tout grumeau !",
+          "createdAt": "Il y a 5 heures"
+        },
+        "c2": {
+          "body": "Avec du poivre de Tellicherry fraîchement concassé, la différence est impressionnante.",
+          "createdAt": "Il y a 2 jours"
+        }
+      }
+    },
+    "miso-ramen": {
+      "title": "Bol de ramen au miso",
+      "description": "Bouillon miso savoureux garni de nouilles, maïs doux, ciboule et d'un œuf mollet.",
+      "ingredients": [
+        "4 portions de nouilles ramen fraîches",
+        "4 c. à soupe de mélange de pâte miso rouge et blanche",
+        "1,2 L de bouillon de volaille ou kombu-shiitake",
+        "2 c. à soupe de pâte de sésame grillé, gingembre et ail hachés",
+        "4 œufs mollets, maïs doux et ciboule ciselée pour la garniture"
+      ],
+      "steps": [
+        "Faites revenir le gingembre, l'ail et les blancs de ciboule dans l'huile de sésame jusqu'à légère coloration.",
+        "Ajoutez le miso et la pâte de sésame, puis remuez doucement une minute pour développer l'umami.",
+        "Versez le bouillon chaud petit à petit et maintenez un léger frémissement sans jamais faire bouillir le miso.",
+        "Répartissez les nouilles dans des bols chauds, nappez de bouillon et disposez les œufs, le maïs et la ciboule."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Une pointe d'huile pimentée et une noisette de beurre au service rappellent vraiment les ramens de Sapporo.",
+          "createdAt": "Il y a 3 heures"
+        },
+        "c2": {
+          "body": "Testé avec un bouillon kombu-shiitake en version végétarienne : le résultat reste très riche.",
+          "createdAt": "Il y a 3 jours"
+        }
+      }
+    },
+    "ratatouille": {
+      "title": "Ratatouille provençale",
+      "description": "Courgettes, aubergines, poivrons et tomates mûres mijotés à l'ail et au thym.",
+      "ingredients": [
+        "2 courgettes moyennes et 1 fine aubergine coupées en fines rondelles",
+        "4 tomates Roma mûres tranchées finement",
+        "1 poivron rouge rôti et 400 g de tomates concassées pour la base",
+        "3 gousses d'ail, branches de thym frais et 3 c. à soupe d'huile d'olive",
+        "Fleur de sel, poivre du moulin et feuilles de basilic frais"
+      ],
+      "steps": [
+        "Faites mijoter les tomates concassées avec l'ail, le poivron rôti, l'huile d'olive et le thym jusqu'à obtenir une sauce veloutée.",
+        "Étalez cette base chaude de manière uniforme dans une poêle en fonte ou un plat rond.",
+        "Disposez les rondelles de courgette, d'aubergine et de tomate en spirales serrées par-dessus.",
+        "Badigeonnez d'huile d'olive, couvrez de papier cuisson, enfournez 30 minutes à 190 °C puis 10 minutes à découvert pour caraméliser."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Encore meilleure le lendemain sur une tranche de pain au levain grillé avec un peu de chèvre frais.",
+          "createdAt": "Il y a 6 heures"
+        },
+        "c2": {
+          "body": "La mandoline pour des tranches régulières donne un rendu digne d'un vrai bistrot !",
+          "createdAt": "Il y a 4 jours"
+        }
+      }
+    },
+    "chipotle-tacos": {
+      "title": "Tacos fumés aux haricots chipotle",
+      "description": "Tortillas de maïs garnies de haricots noirs épicés, salade de chou croquante et crème au citron vert.",
+      "ingredients": [
+        "9 petites tortillas de maïs moulues sur pierre",
+        "400 g de haricots noirs cuits, rincés et égouttés",
+        "2 piments chipotle en sauce adobo finement hachés avec 1 c. à soupe de sauce",
+        "200 g de chou vert émincé assaisonné de jus de citron vert",
+        "80 ml de crème fraîche, coriandre fraîche et oignon blanc ciselé"
+      ],
+      "steps": [
+        "Faites mijoter les haricots noirs avec le chipotle, la sauce adobo, le cumin et un filet d'eau pendant 8 minutes.",
+        "Écrasez grossièrement un quart des haricots dans la poêle pour obtenir une garniture onctueuse.",
+        "Chauffez les tortillas de maïs à sec sur une poêle brûlante 30 secondes par face jusqu'à ce qu'elles soient souples.",
+        "Garnissez de haricots fumés, puis ajoutez généreusement la salade de chou, la crème au citron vert, l'oignon et la coriandre."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Mon dîner express préféré de la semaine, surtout avec des pickles d'oignons rouges par-dessus.",
+          "createdAt": "Il y a 1 heure"
+        },
+        "c2": {
+          "body": "Doubler les tortillas chaudes permet de tout garder intact jusqu'à la dernière bouchée.",
+          "createdAt": "Il y a 2 jours"
+        }
+      }
+    },
+    "shakshuka": {
+      "title": "Chakchouka aux tomates épicées",
+      "description": "Œufs pochés dans une poêlée parfumée de tomates au cumin, poivrons doux et herbes fraîches.",
+      "ingredients": [
+        "4 gros œufs frais",
+        "400 g de tomates mûres concassées",
+        "1 poivron rouge et 1 petit oignon coupés en petits dés",
+        "1 c. à café de cumin torréfié, 1 c. à café de paprika fumé et une pincée de piment",
+        "Persil plat frais, feta émiettée et pain croustillant pour servir"
+      ],
+      "steps": [
+        "Faites fondre l'oignon et le poivron rouge dans l'huile d'olive chaude jusqu'à ce qu'ils soient tendres et légèrement grillés.",
+        "Faites revenir l'ail, le cumin, le paprika fumé et le piment 30 secondes, puis versez les tomates concassées.",
+        "Laissez réduire la sauce 10 minutes, creusez quatre petits puits et cassez un œuf dans chacun.",
+        "Couvrez la poêle et poursuivez la cuisson 5 à 6 minutes jusqu'à ce que les blancs prennent tout en gardant les jaunes coulants ; parsemez d'herbes et de feta."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Servie directement dans la poêle en fonte avec du pain pita chaud, c'est le brunch idéal du dimanche.",
+          "createdAt": "Il y a 4 heures"
+        },
+        "c2": {
+          "body": "La touche de paprika fumé se marie merveilleusement bien avec la feta de brebis.",
+          "createdAt": "Il y a 5 jours"
+        }
+      }
+    }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "Page introuvable",
+    "description": "La page ou la recette que vous recherchez n'existe pas ou a peut-être été déplacée."
+  },
+  "footer": {
+    "copyright": "© {{year}} FeedMe",
+    "apiChecking": "API : Vérification",
+    "apiOnline": "API : En ligne",
+    "apiOffline": "API : Hors ligne"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "intro": "FeedMe respecte votre vie privée. Cette politique explique quelles données nous collectons lorsque vous consultez ou partagez des recettes, et comment nous les protégeons.",
+    "sections": [
+      {
+        "heading": "Données collectées",
+        "body": "Lors de la création de votre compte, nous enregistrons votre nom d'utilisateur, votre adresse e-mail et vos informations de profil. Les recettes, commentaires et mentions « J'aime » publiés sont associés à votre compte afin de les afficher à la communauté."
+      },
+      {
+        "heading": "Cookies et sessions",
+        "body": "Nous utilisons uniquement des cookies de session strictement nécessaires pour maintenir votre connexion et sécuriser votre compte. Nous ne vendons jamais vos données personnelles et ne les partageons pas avec des régies publicitaires."
+      },
+      {
+        "heading": "Vos droits et suppression des données",
+        "body": "Vous pouvez modifier votre profil, éditer ou supprimer vos recettes, ou demander la suppression complète de votre compte et de vos données personnelles à tout moment depuis vos paramètres ou en contactant l'équipe FeedMe."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "intro": "En accédant à FeedMe ou en utilisant la plateforme, vous acceptez les présentes conditions d'utilisation. Merci de les lire attentivement avant de publier des recettes.",
+    "sections": [
+      {
+        "heading": "Contenu et propriété intellectuelle",
+        "body": "Vous conservez la propriété des recettes, photos et notes que vous publiez sur FeedMe. En les publiant, vous autorisez FeedMe à les afficher et les partager avec les autres membres de la plateforme."
+      },
+      {
+        "heading": "Règles de bonne conduite",
+        "body": "Respectez les autres membres. Ne publiez pas de spam, de liens malveillants, de contenus protégés sans autorisation ou de commentaires abusifs. Nous pouvons retirer tout contenu contraire à ces règles ou suspendre les comptes concernés."
+      },
+      {
+        "heading": "Disponibilité du service",
+        "body": "FeedMe est fourni en l'état dans un cadre éducatif et communautaire. Nous faisons notre maximum pour assurer la fiabilité et la sécurité du service, sans pouvoir garantir une disponibilité ininterrompue."
+      }
+    ]
+  }
+}

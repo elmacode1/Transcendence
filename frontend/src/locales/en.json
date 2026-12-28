@@ -1,0 +1,472 @@
+{
+  "app": {
+    "name": "FeedMe",
+    "tagline": "Home-cooked recipes shared by our community"
+  },
+  "nav": {
+    "home": "Recipes",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "backHome": "Back to recipes",
+    "languageLabel": "Select language",
+    "shareRecipe": "+ Share Recipe",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "logIn": "Log in",
+    "accountMenu": "Account menu",
+    "profile": "Profile",
+    "logOut": "Log out"
+  },
+  "profile": {
+    "noBio": "Add a short bio to tell other home cooks what you love making.",
+    "editButton": "Edit Profile",
+    "exploreRecipes": "Explore recipes",
+    "stats": {
+      "recipes": "Recipes",
+      "liked": "Liked",
+      "friends": "Friends"
+    },
+    "tabs": {
+      "myRecipes": "My Recipes",
+      "likedRecipes": "Liked Recipes",
+      "friends": "Friends"
+    },
+    "emptyMyRecipesTitle": "No recipes shared yet",
+    "emptyMyRecipesDescription": "Publish your favorite home-cooked dish to build your personal recipe book.",
+    "emptyLikedTitle": "No liked recipes yet",
+    "emptyLikedDescription": "Tap the heart on any recipe you love to keep it handy here.",
+    "editModal": {
+      "title": "Edit Profile",
+      "avatarLabel": "Profile photo",
+      "uploadAvatar": "Upload photo",
+      "changeAvatar": "Change photo",
+      "removeAvatar": "Remove photo",
+      "avatarHint": "JPEG, PNG, or WebP up to 2 MB.",
+      "displayNameLabel": "Display name",
+      "displayNamePlaceholder": "Your name in the kitchen",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Share your favorite cuisines, go-to dishes, or cooking style...",
+      "bioCounter": "{{current}} / {{max}}",
+      "cancel": "Cancel",
+      "save": "Save changes"
+    },
+    "validation": {
+      "displayNameMin": "Display name must be at least 2 characters.",
+      "displayNameMax": "Display name must be at most 50 characters.",
+      "bioMax": "Bio must be at most 160 characters."
+    }
+  },
+  "friends": {
+    "incomingBadgeAria": "{{count}} pending friend requests",
+    "pendingTitle": "Pending Requests",
+    "incomingSubtitle": "Incoming requests",
+    "outgoingSubtitle": "Sent requests",
+    "accept": "Accept",
+    "decline": "Decline",
+    "requestSentBadge": "Pending",
+    "cancelRequest": "Cancel",
+    "myFriendsTitle": "My Friends",
+    "online": "Online",
+    "offline": "Offline",
+    "remove": "Remove",
+    "emptyFriends": "You haven't connected with any cooks yet. Search the community below to add friends.",
+    "findCooksTitle": "Find Cooks",
+    "searchPlaceholder": "Search cooks by name or @username...",
+    "searchLabel": "Search community cooks",
+    "addFriend": "Add Friend",
+    "noSearchResults": "No cooks match your search.",
+    "allConnected": "You're already connected with everyone in the kitchen.",
+    "bios": {
+      "seed_nadia": "Slow-simmered Moroccan classics, warm spices, and family table stories.",
+      "seed_marco": "Roman pasta purist obsessed with bronze-die noodles and cracked black pepper.",
+      "seed_kenji": "Simmering rich broths, balancing miso blends, and chasing the perfect soft egg.",
+      "seed_claire": "Seasonal Provençal vegetables, fragrant thyme, and crusty sourdough loaves.",
+      "seed_mateo": "Warm corn tortillas, smoky chipotle salsas, and bright weeknight slaws.",
+      "seed_layla": "Mediterranean brunch skillets, toasted cumin, and sharing plates with friends."
+    }
+  },
+  "auth": {
+    "orDivider": "or",
+    "continueWith42": "Continue with 42",
+    "togglePasswordVisibility": "Toggle password visibility",
+    "fields": {
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "chef_amira",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "passwordHint": "At least 8 characters with a letter and a number",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to save favorites, leave kitchen notes, and share your dishes.",
+      "sharePrompt": "Sign in to share your recipes with the FeedMe community.",
+      "submit": "Log in",
+      "noAccount": "New to FeedMe?",
+      "switchToRegister": "Create an account"
+    },
+    "register": {
+      "title": "Join the kitchen",
+      "subtitle": "Create your FeedMe account to publish recipes and connect with fellow home cooks.",
+      "acceptTerms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>",
+      "oauth42ConsentNotice": "By continuing with 42, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "switchToLogin": "Log in"
+    },
+    "validation": {
+      "usernameMin": "Username must be at least 3 characters.",
+      "usernameMax": "Username must be at most 20 characters.",
+      "usernamePattern": "Use only letters, numbers, and underscores.",
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Password is required.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordLetter": "Password must include at least one letter.",
+      "passwordNumber": "Password must include at least one number.",
+      "confirmPasswordRequired": "Please confirm your password.",
+      "confirmPasswordMatch": "Passwords do not match.",
+      "acceptTermsRequired": "Please accept the Terms of Service and Privacy Policy to continue."
+    },
+    "errors": {
+      "loginFailed": "We couldn't sign you in. Please check your details and try again.",
+      "registerFailed": "We couldn't create your account right now. Please try again.",
+      "oauth42Failed": "42 sign-in didn't complete. Please try again."
+    }
+  },
+  "recipeForm": {
+    "createTitle": "Share a Recipe",
+    "createSubtitle": "Write down your ingredients, steps, and dish photo to publish to the FeedMe table.",
+    "editTitle": "Edit Recipe",
+    "editSubtitle": "Refine your recipe details, photo, ingredients, or preparation steps.",
+    "backToRecipe": "Back to recipe",
+    "photoLabel": "Dish photo",
+    "photoPreviewAlt": "Dish photo preview",
+    "uploadPhoto": "Choose dish photo",
+    "replacePhoto": "Replace photo",
+    "removePhoto": "Remove photo",
+    "photoHint": "JPEG, PNG, or WebP up to 2 MB. Leave empty to use a curated cuisine photo.",
+    "addIngredient": "Add ingredient",
+    "removeIngredient": "Remove ingredient {{number}}",
+    "addStep": "Add step",
+    "removeStep": "Remove step {{number}}",
+    "cancel": "Cancel",
+    "submitCreate": "Publish Recipe",
+    "submitEdit": "Save Changes",
+    "fields": {
+      "titleLabel": "Recipe title",
+      "titlePlaceholder": "e.g. Roasted Garlic Lemon Chicken",
+      "descriptionLabel": "Short description",
+      "descriptionPlaceholder": "Describe the flavors, texture, or what makes this dish special...",
+      "cuisineLabel": "Cuisine",
+      "difficultyLabel": "Difficulty",
+      "prepLabel": "Prep (min)",
+      "cookLabel": "Cook (min)",
+      "servingsLabel": "Servings",
+      "ingredientPlaceholder": "Ingredient {{number}} (e.g. 2 tbsp olive oil)",
+      "ingredientAriaLabel": "Ingredient {{number}}",
+      "stepPlaceholder": "Describe step {{number}}...",
+      "stepAriaLabel": "Preparation step {{number}}"
+    },
+    "validation": {
+      "titleMin": "Title must be at least 3 characters.",
+      "titleMax": "Title must be at most 100 characters.",
+      "descriptionMin": "Description must be at least 10 characters.",
+      "descriptionMax": "Description must be at most 300 characters.",
+      "cuisineInvalid": "Please choose a valid cuisine.",
+      "difficultyInvalid": "Please choose a valid difficulty level.",
+      "prepInvalid": "Enter a whole number of minutes.",
+      "prepRange": "Prep time must be between 1 and 600 minutes.",
+      "cookInvalid": "Enter a whole number of minutes.",
+      "cookRange": "Cook time must be between 0 and 1440 minutes.",
+      "servingsInvalid": "Enter a whole number of servings.",
+      "servingsRange": "Servings must be between 1 and 50.",
+      "ingredientsMin": "Add at least one non-empty ingredient.",
+      "ingredientsMax": "You can add at most 30 ingredients.",
+      "stepsMin": "Add at least one non-empty preparation step.",
+      "stepsMax": "You can add at most 30 preparation steps.",
+      "photoType": "Please upload a JPEG, PNG, or WebP image.",
+      "photoSize": "Photo must be 2 MB or smaller.",
+      "photoReadFailed": "Could not process this image. Please try another file."
+    },
+    "errors": {
+      "unauthorized": "You must be signed in as the recipe owner to perform this action.",
+      "saveFailed": "Could not save your recipe right now. Please try again."
+    }
+  },
+  "home": {
+    "title": "Discover delicious recipes",
+    "subtitle": "Browse warm, everyday dishes crafted by home cooks around the world.",
+    "searchPlaceholder": "Search recipes, ingredients, or authors...",
+    "searchLabel": "Search recipes",
+    "cuisineFilterLabel": "Filter by cuisine",
+    "allCuisines": "All cuisines",
+    "resultsCount": "{{count}} recipes found",
+    "emptyTitle": "No matching recipes",
+    "emptyDescription": "Try a different keyword or clear the cuisine filter.",
+    "clearFilters": "Reset filters"
+  },
+  "cuisines": {
+    "moroccan": "Moroccan",
+    "italian": "Italian",
+    "japanese": "Japanese",
+    "french": "French",
+    "mexican": "Mexican",
+    "mediterranean": "Mediterranean"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Challenging"
+  },
+  "recipe": {
+    "prep": "Prep",
+    "cook": "Cook",
+    "total": "Total",
+    "minutes": "{{count}} min",
+    "servingsLabel": "Servings",
+    "servings": "{{count}} servings",
+    "by": "By {{author}}",
+    "like": "Like recipe",
+    "unlike": "Unlike recipe",
+    "openDetail": "Open recipe: {{title}}",
+    "ingredientsTitle": "Ingredients",
+    "ingredientsProgress": "{{checked}} of {{total}} ready",
+    "stepsTitle": "Preparation Steps",
+    "stepLabel": "Step {{number}}",
+    "commentsTitle": "Community Notes",
+    "commentsCount": "{{count}} comments",
+    "commentAuthorLabel": "Your name (optional)",
+    "commentAuthorPlaceholder": "Home cook",
+    "commentDefaultAuthor": "Guest Cook",
+    "commentLabel": "Add a note",
+    "commentPlaceholder": "Share a kitchen tip, substitution, or how the dish turned out...",
+    "commentPost": "Post comment",
+    "commentJustNow": "Just now",
+    "notFoundTitle": "Recipe not found",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteModal": {
+      "title": "Delete recipe?",
+      "description": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete recipe"
+    }
+  },
+  "recipes": {
+    "lamb-tagine": {
+      "title": "Moroccan Lamb Tagine with Apricots",
+      "description": "Slow-simmered tender lamb with sweet dried apricots, toasted almonds, and warm cinnamon.",
+      "ingredients": [
+        "800 g lamb shoulder, cut into bite-sized chunks",
+        "150 g dried apricots, halved",
+        "2 yellow onions, thinly sliced",
+        "1 tsp ground cinnamon, 1 tsp ground ginger, and a pinch of saffron",
+        "50 g blanched almonds, toasted until golden"
+      ],
+      "steps": [
+        "Sear the lamb chunks in olive oil over medium-high heat until deeply browned on all sides.",
+        "Fold in the sliced onions, garlic, cinnamon, ginger, and saffron, stirring until fragrant.",
+        "Pour in warm stock to barely cover, lower the heat, cover tightly, and simmer gently for 70 minutes.",
+        "Stir in the apricots for the final 20 minutes, then finish with toasted almonds and fresh cilantro."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Adding a spoonful of orange blossom honey at the end gives the glaze an unforgettable shine.",
+          "createdAt": "2 hours ago"
+        },
+        "c2": {
+          "body": "Made this in a heavy Dutch oven since I don't own a clay tagine—the lamb melted right off the fork.",
+          "createdAt": "Yesterday"
+        }
+      }
+    },
+    "cacio-e-pepe": {
+      "title": "Creamy Cacio e Pepe",
+      "description": "Silky Roman pasta tossed with aged Pecorino Romano and freshly cracked black pepper.",
+      "ingredients": [
+        "220 g tonnarelli or bronze-die spaghetti",
+        "100 g aged Pecorino Romano, finely grated",
+        "2 tsp whole black peppercorns, coarsely cracked",
+        "1 tbsp unsalted butter or extra-virgin olive oil",
+        "150 ml starchy pasta cooking water, reserved"
+      ],
+      "steps": [
+        "Boil the pasta in lightly salted water until just shy of al dente, reserving a mug of starchy water.",
+        "Toast the cracked black pepper in a wide dry skillet for 45 seconds until warm and aromatic.",
+        "Whisk the grated Pecorino with a splash of warm pasta water in a bowl to form a smooth paste.",
+        "Transfer the pasta to the skillet off the heat, toss with the cheese paste and splashes of water until glossy."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Taking the pan completely off the flame before mixing in the Pecorino paste prevented any clumping!",
+          "createdAt": "5 hours ago"
+        },
+        "c2": {
+          "body": "Freshly toasted Tellicherry peppercorns make a night-and-day difference here.",
+          "createdAt": "2 days ago"
+        }
+      }
+    },
+    "miso-ramen": {
+      "title": "Rich Miso Ramen Bowl",
+      "description": "Savory miso broth layered with springy noodles, sweet corn, scallions, and a soft-boiled egg.",
+      "ingredients": [
+        "4 portions fresh ramen noodles",
+        "4 tbsp red and white miso paste, blended",
+        "1.2 L rich chicken or kombu-shiitake broth",
+        "2 tbsp toasted sesame paste and minced ginger-garlic aromatics",
+        "4 jammy soft-boiled eggs, sweet corn, and sliced scallions for topping"
+      ],
+      "steps": [
+        "Sauté minced ginger, garlic, and scallion whites in sesame oil until fragrant and lightly golden.",
+        "Whisk in the miso and sesame paste, cooking gently for one minute to deepen the umami aroma.",
+        "Gradually ladle in hot broth and keep at a bare simmer—avoid boiling so the miso stays vibrant.",
+        "Divide cooked ramen noodles into warmed bowls, ladle over the broth, and arrange eggs, corn, and greens."
+      ],
+      "comments": {
+        "c1": {
+          "body": "A drop of chili crisp and a small pat of butter right before serving makes this taste like Sapporo.",
+          "createdAt": "3 hours ago"
+        },
+        "c2": {
+          "body": "Used kombu-shiitake stock for a vegetarian version and the broth was still remarkably rich.",
+          "createdAt": "3 days ago"
+        }
+      }
+    },
+    "ratatouille": {
+      "title": "Provençal Ratatouille",
+      "description": "Roasted zucchini, eggplant, bell peppers, and ripe tomatoes infused with garlic and thyme.",
+      "ingredients": [
+        "2 medium zucchini and 1 slender eggplant, sliced into thin rounds",
+        "4 ripe Roma tomatoes, thinly sliced",
+        "1 roasted red bell pepper and 400 g crushed tomatoes for the piperade base",
+        "3 cloves garlic, fresh thyme sprigs, and 3 tbsp olive oil",
+        "Flaky sea salt, cracked black pepper, and fresh basil leaves"
+      ],
+      "steps": [
+        "Simmer crushed tomatoes with garlic, roasted bell pepper, olive oil, and thyme until thick and velvety.",
+        "Spread the warm tomato base evenly across a cast-iron skillet or baking dish.",
+        "Arrange alternating rounds of zucchini, eggplant, and tomato in tight concentric spirals on top.",
+        "Brush with olive oil, cover with parchment, bake at 190°C for 30 minutes, then uncover 10 minutes to caramelize."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Even better the next day on toasted sourdough with a crumble of goat cheese.",
+          "createdAt": "6 hours ago"
+        },
+        "c2": {
+          "body": "Using a mandoline to slice everything evenly made the spiral look straight out of a bistro!",
+          "createdAt": "4 days ago"
+        }
+      }
+    },
+    "chipotle-tacos": {
+      "title": "Smoky Chipotle Bean Tacos",
+      "description": "Warm corn tortillas filled with spiced black beans, crisp cabbage slaw, and lime crema.",
+      "ingredients": [
+        "9 small stone-ground corn tortillas",
+        "400 g cooked black beans, drained and rinsed",
+        "2 chipotle peppers in adobo, finely chopped with 1 tbsp sauce",
+        "200 g shredded green cabbage tossed with fresh lime juice",
+        "80 ml sour cream or crema, fresh cilantro, and diced white onion"
+      ],
+      "steps": [
+        "Simmer black beans with minced chipotle, adobo sauce, cumin, and a splash of water for 8 minutes.",
+        "Lightly mash a quarter of the beans in the pan so the filling turns creamy and clings to the tortillas.",
+        "Char the corn tortillas directly over a hot dry skillet for 30 seconds per side until pliable.",
+        "Spoon in the smoky beans and top generously with crisp cabbage slaw, lime crema, onion, and cilantro."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Quickest weeknight dinner in my rotation—pickled red onions on top take it over the edge.",
+          "createdAt": "1 hour ago"
+        },
+        "c2": {
+          "body": "Double-stacking the warm corn tortillas kept every bite intact without tearing.",
+          "createdAt": "2 days ago"
+        }
+      }
+    },
+    "shakshuka": {
+      "title": "Spiced Tomato Shakshuka",
+      "description": "Eggs gently poached in a bubbling skillet of cumin-scented tomatoes, peppers, and fresh herbs.",
+      "ingredients": [
+        "4 large fresh eggs",
+        "400 g crushed vine-ripened tomatoes",
+        "1 red bell pepper and 1 small onion, finely diced",
+        "1 tsp toasted cumin, 1 tsp smoked paprika, and a pinch of chili flakes",
+        "Fresh flat-leaf parsley, crumbled feta, and crusty bread for dipping"
+      ],
+      "steps": [
+        "Soften the diced onion and red bell pepper in warm olive oil until sweet and lightly charred at the edges.",
+        "Bloom the garlic, cumin, smoked paprika, and chili flakes for 30 seconds, then pour in the crushed tomatoes.",
+        "Simmer the sauce for 10 minutes until rich, then carve four small wells and crack an egg into each.",
+        "Cover the skillet and cook 5 to 6 minutes until whites are set and yolks stay runny; scatter herbs and feta."
+      ],
+      "comments": {
+        "c1": {
+          "body": "Serving straight from the cast-iron pan with warm pita bread is weekend brunch perfection.",
+          "createdAt": "4 hours ago"
+        },
+        "c2": {
+          "body": "Loved the hint of smoked paprika—paired wonderfully with tangy sheep's milk feta.",
+          "createdAt": "5 days ago"
+        }
+      }
+    }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "Page not found",
+    "description": "The page or recipe you're looking for doesn't exist or may have been moved."
+  },
+  "footer": {
+    "copyright": "© {{year}} FeedMe",
+    "apiChecking": "API: Checking",
+    "apiOnline": "API: Online",
+    "apiOffline": "API: Offline"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: December 2026",
+    "intro": "FeedMe respects your privacy. This policy explains what data we collect when you browse or share recipes on our platform and how we protect it.",
+    "sections": [
+      {
+        "heading": "Information We Collect",
+        "body": "When you create an account, we store your chosen username, email address, and profile details. When you publish recipes, comments, or likes, that content is linked to your account so the community can view and interact with it."
+      },
+      {
+        "heading": "Cookies and Sessions",
+        "body": "We use strictly necessary session cookies to keep you signed in and protect your account against unauthorized requests. We do not sell your personal information or share it with third-party advertising networks."
+      },
+      {
+        "heading": "Your Rights and Data Deletion",
+        "body": "You may update your profile, edit or delete your posted recipes, or request complete deletion of your account and personal data at any time through your account settings or by contacting the FeedMe team."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "Last updated: December 2026",
+    "intro": "By accessing or using FeedMe, you agree to these Terms of Service. Please read them carefully before sharing recipes or interacting with other cooks.",
+    "sections": [
+      {
+        "heading": "Community Content and Ownership",
+        "body": "You keep ownership of the recipes, photos, and notes you post on FeedMe. By publishing them, you grant FeedMe permission to display and share them with other users of the platform."
+      },
+      {
+        "heading": "Acceptable Use",
+        "body": "Treat fellow members with respect. Do not post spam, malicious links, copyrighted material you do not have permission to share, or abusive comments. We may remove content or suspend accounts that violate these rules."
+      },
+      {
+        "heading": "Service Availability",
+        "body": "FeedMe is provided as-is for educational and community recipe sharing. While we strive to keep the service reliable and secure, we cannot guarantee uninterrupted availability and may update features over time."
+      }
+    ]
+  }
+}
