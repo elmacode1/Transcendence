@@ -47,6 +47,9 @@ export function createRegisterSchema(t: TFunction) {
         .regex(HAS_LETTER_PATTERN, t("auth.validation.passwordLetter"))
         .regex(HAS_NUMBER_PATTERN, t("auth.validation.passwordNumber")),
       confirmPassword: z.string().min(1, t("auth.validation.confirmPasswordRequired")),
+      acceptTerms: z.boolean().refine((accepted) => accepted, {
+        message: t("auth.validation.acceptTermsRequired"),
+      }),
     })
     .refine((data) => data.password === data.confirmPassword, {
       message: t("auth.validation.confirmPasswordMatch"),

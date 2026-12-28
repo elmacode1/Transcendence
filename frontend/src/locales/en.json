@@ -111,6 +111,8 @@
     "register": {
       "title": "Join the kitchen",
       "subtitle": "Create your FeedMe account to publish recipes and connect with fellow home cooks.",
+      "acceptTerms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>",
+      "oauth42ConsentNotice": "By continuing with 42, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
       "submit": "Create account",
       "hasAccount": "Already have an account?",
       "switchToLogin": "Log in"
@@ -126,7 +128,8 @@
       "passwordLetter": "Password must include at least one letter.",
       "passwordNumber": "Password must include at least one number.",
       "confirmPasswordRequired": "Please confirm your password.",
-      "confirmPasswordMatch": "Passwords do not match."
+      "confirmPasswordMatch": "Passwords do not match.",
+      "acceptTermsRequired": "Please accept the Terms of Service and Privacy Policy to continue."
     },
     "errors": {
       "loginFailed": "We couldn't sign you in. Please check your details and try again.",
@@ -416,6 +419,11 @@
         }
       }
     }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "Page not found",
+    "description": "The page or recipe you're looking for doesn't exist or may have been moved."
   },
   "footer": {
     "copyright": "© {{year}} FeedMe",

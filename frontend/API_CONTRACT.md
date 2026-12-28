@@ -430,3 +430,15 @@ export interface RecipeWritePayload {
 | `frontend/src/context/FriendsContext.tsx` | `declineRequest`                                 | `POST /api/friends/requests/:userId/decline`                 | `apiPost`                |
 | `frontend/src/context/FriendsContext.tsx` | `cancelRequest`                                  | `DELETE /api/friends/requests/:userId`                       | `apiDelete`              |
 | `frontend/src/context/FriendsContext.tsx` | `removeFriend`                                   | `DELETE /api/friends/:userId`                                | `apiDelete`              |
+
+---
+
+## 9. Backend Security Responsibilities
+
+Client-side validation and routing guards improve UX, but security enforcement must happen on the backend:
+
+- **SQL Injection Prevention:** Always use parameterized queries or the ORM (Prisma) for all database reads and writes, including `search` and `cuisine` filters. Never interpolate user input into raw SQL strings.
+- **Server-Side Validation & Authorization:** Re-validate all request payloads and uploaded files (MIME type, magic bytes, and size limits) on the server using the constraints in Section 7. Derive `authorId`/`authorName` from the authenticated session and enforce strict resource ownership (`403 Forbidden`) on `PATCH /api/recipes/:id` and `DELETE /api/recipes/:id`.
+- **Secure Session Cookies & Password Storage:** Issue session/JWT cookies with `HttpOnly; Secure; SameSite=Lax; Path=/` (so JavaScript cannot read session tokens) and store password hashes with a strong slow KDF (e.g. Argon2id or bcrypt).
+- **Rate Limiting & Anti-Enumeration:** Apply rate limiting to authentication endpoints (`POST /api/auth/login`, `POST /api/auth/register`, `GET /api/auth/42`) and return consistent `401` (`code: "INVALID_CREDENTIALS"`) errors on failed logins without revealing whether an email exists.
+- **Safe OAuth Redirects:** Validate any redirect target on `GET /api/auth/42/callback` to allow only same-origin relative paths and prevent open redirects.

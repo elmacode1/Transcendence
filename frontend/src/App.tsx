@@ -1,678 +1,207 @@
-import {
-  ActionIcon,
-  Anchor,
-  AppShell,
-  Avatar,
-  Box,
-  Button,
-  Container,
-  Group,
-  Indicator,
-  Menu,
-  Text,
-  UnstyledButton,
-  useComputedColorScheme,
-  useDirection,
-  useMantineColorScheme,
-} from "@mantine/core";
-import { useEffect, useState } from "react";
+import { AppShell, Box, useDirection } from "@mantine/core";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { ApiHealthBadge } from "./components/ApiHealthBadge.tsx";
+import { AppFooter } from "./components/AppFooter.tsx";
+import { AppHeader } from "./components/AppHeader.tsx";
 import { AuthProvider, useAuth } from "./context/AuthContext.tsx";
 import { FriendsProvider } from "./context/FriendsContext.tsx";
 import { RecipesProvider, useRecipes } from "./context/RecipesContext.tsx";
-import { SUPPORTED_LANGUAGES, isRtlLanguage } from "./i18n.ts";
-import type { SupportedLanguage } from "./i18n.ts";
+import { isRtlLanguage, toSupportedLanguage } from "./i18n.ts";
 import { HomePage } from "./pages/HomePage.tsx";
 import { LoginPage } from "./pages/LoginPage.tsx";
+import { NotFoundPage } from "./pages/NotFoundPage.tsx";
 import { PrivacyPage } from "./pages/PrivacyPage.tsx";
 import { ProfilePage } from "./pages/ProfilePage.tsx";
 import { RecipeDetailPage } from "./pages/RecipeDetailPage.tsx";
 import { RecipeFormPage } from "./pages/RecipeFormPage.tsx";
 import { RegisterPage } from "./pages/RegisterPage.tsx";
 import { TermsPage } from "./pages/TermsPage.tsx";
+import { RouterProvider, useRouter } from "./router/RouterContext.tsx";
+import { buildLoginRedirectPath, sanitizeInternalRedirect } from "./utils/security.ts";
 
-type Page =
-  | "home"
-  | "recipe"
-  | "create-recipe"
-  | "edit-recipe"
-  | "profile"
-  | "privacy"
-  | "terms"
-  | "login"
-  | "register";
-
-const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
-  en: "EN",
-  fr: "FR",
-  ar: "AR",
-};
-
-const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
-  en: "English",
-  fr: "Français",
-  ar: "العربية",
-};
-
-function BrandIcon() {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 11h16a8 8 0 0 1-16 0Z" />
-      <path d="M7 19h10" />
-      <path d="M9 7c0-1.2.8-2 .8-3" />
-      <path d="M14.5 7c0-1.2.8-2 .8-3" />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 5v14" />
-      <path d="M5 12h14" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" />
-      <path d="M12 20v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="m17.66 17.66 1.41 1.41" />
-      <path d="M2 12h2" />
-      <path d="M20 12h2" />
-      <path d="m6.34 17.66-1.41 1.41" />
-      <path d="m19.07 4.93-1.41 1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-    </svg>
-  );
-}
-
-function UserIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M20 21a8 8 0 0 0-16 0" />
-    </svg>
-  );
-}
-
-function LogoutIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" x2="9" y1="12" y2="12" />
-    </svg>
-  );
-}
-
-function toSupportedLanguage(language: string): SupportedLanguage {
-  return SUPPORTED_LANGUAGES.find((item) => item === language) ?? "en";
-}
-
-function getUserInitials(displayName: string): string {
-  const words = displayName.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "FM";
-  const first = words[0]?.charAt(0) ?? "";
-  const second = words.length > 1 ? (words[words.length - 1]?.charAt(0) ?? "") : "";
-  return `${first}${second}`.toUpperCase();
+function getRecipePath(recipeId: string): string {
+  return `/recipes/${encodeURIComponent(recipeId)}`;
 }
 
 function AppContent() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const { setDirection } = useDirection();
-  const { setColorScheme } = useMantineColorScheme();
-  const computedColorScheme = useComputedColorScheme("dark");
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { recipes, likedRecipeIds, toggleLike, deleteRecipe } = useRecipes();
-  const [page, setPage] = useState<Page>("home");
-  const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
-  const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null);
-  const [loginSharePrompt, setLoginSharePrompt] = useState(false);
+  const { route, fullPath, searchParams, navigate } = useRouter();
 
   const activeLanguage = toSupportedLanguage(i18n.language);
-  const isDark = computedColorScheme === "dark";
-  const selectedRecipe =
-    selectedRecipeId !== null
-      ? (recipes.find((item) => item.id === selectedRecipeId) ?? null)
-      : null;
-  const editingRecipe =
-    editingRecipeId !== null ? (recipes.find((item) => item.id === editingRecipeId) ?? null) : null;
-  const editableRecipe =
-    user !== null && editingRecipe !== null && editingRecipe.authorId === user.id
-      ? editingRecipe
-      : null;
 
   useEffect(() => {
+    const direction = isRtlLanguage(activeLanguage) ? "rtl" : "ltr";
     document.documentElement.lang = activeLanguage;
-    document.documentElement.dir = isRtlLanguage(activeLanguage) ? "rtl" : "ltr";
-  }, [activeLanguage]);
+    document.documentElement.dir = direction;
+    setDirection(direction);
+  }, [activeLanguage, setDirection]);
 
-  function handleLanguageChange(language: SupportedLanguage) {
-    const nextDirection = isRtlLanguage(language) ? "rtl" : "ltr";
-    void i18n.changeLanguage(language);
-    setDirection(nextDirection);
+  const targetRecipe =
+    route.name === "recipe-detail" || route.name === "edit-recipe"
+      ? (recipes.find((item) => item.id === route.recipeId) ?? null)
+      : null;
+
+  let redirectTarget: string | null = null;
+  if (route.name === "create-recipe" || route.name === "profile") {
+    if (!user) {
+      redirectTarget = buildLoginRedirectPath(fullPath);
+    }
+  } else if (route.name === "edit-recipe") {
+    if (!user) {
+      redirectTarget = buildLoginRedirectPath(fullPath);
+    } else if (targetRecipe && targetRecipe.authorId !== user.id) {
+      redirectTarget = getRecipePath(targetRecipe.id);
+    }
+  } else if (route.name === "login" || route.name === "register") {
+    if (user) {
+      redirectTarget = sanitizeInternalRedirect(searchParams.get("next"));
+    }
   }
 
-  function handleToggleColorScheme() {
-    setColorScheme(isDark ? "light" : "dark");
-  }
-
-  function handleGoHome() {
-    setSelectedRecipeId(null);
-    setEditingRecipeId(null);
-    setLoginSharePrompt(false);
-    setPage("home");
-  }
+  useEffect(() => {
+    if (redirectTarget !== null) {
+      navigate(redirectTarget, { replace: true });
+    }
+  }, [navigate, redirectTarget]);
 
   function handleSelectRecipe(recipeId: string) {
-    setSelectedRecipeId(recipeId);
-    setEditingRecipeId(null);
-    setLoginSharePrompt(false);
-    setPage("recipe");
-  }
-
-  function handleOpenLogin(fromShare = false) {
-    setSelectedRecipeId(null);
-    setEditingRecipeId(null);
-    setLoginSharePrompt(fromShare);
-    setPage("login");
-  }
-
-  function handleOpenRegister() {
-    setSelectedRecipeId(null);
-    setEditingRecipeId(null);
-    setLoginSharePrompt(false);
-    setPage("register");
-  }
-
-  function handleOpenProfile() {
-    if (!user) {
-      handleOpenLogin(false);
-      return;
-    }
-    setSelectedRecipeId(null);
-    setEditingRecipeId(null);
-    setLoginSharePrompt(false);
-    setPage("profile");
-  }
-
-  function handleShareClick() {
-    if (!user) {
-      handleOpenLogin(true);
-      return;
-    }
-    setEditingRecipeId(null);
-    setLoginSharePrompt(false);
-    setPage("create-recipe");
+    navigate(getRecipePath(recipeId));
   }
 
   function handleEditRecipe(recipeId: string) {
-    if (!user) {
-      handleOpenLogin(false);
-      return;
-    }
-    const target = recipes.find((item) => item.id === recipeId);
-    if (!target || target.authorId !== user.id) {
-      handleGoHome();
-      return;
-    }
-    setSelectedRecipeId(recipeId);
-    setEditingRecipeId(recipeId);
-    setPage("edit-recipe");
+    navigate(`${getRecipePath(recipeId)}/edit`);
   }
 
   function handleDeleteRecipe(recipeId: string) {
     deleteRecipe(recipeId);
-    setSelectedRecipeId(null);
-    setEditingRecipeId(null);
-    setPage("home");
+    navigate("/", { replace: true });
   }
 
-  function handleRecipeSaved(recipeId: string) {
-    setEditingRecipeId(null);
-    setSelectedRecipeId(recipeId);
-    setPage("recipe");
-  }
+  function renderPage() {
+    if (redirectTarget !== null) {
+      return null;
+    }
 
-  async function handleLogout() {
-    await logout();
-    setEditingRecipeId(null);
-    if (page === "create-recipe" || page === "edit-recipe" || page === "profile") {
-      setSelectedRecipeId(null);
-      setPage("home");
+    switch (route.name) {
+      case "home":
+        return <HomePage onSelectRecipe={handleSelectRecipe} />;
+
+      case "recipe-detail":
+        if (!targetRecipe) {
+          return <NotFoundPage />;
+        }
+        return (
+          <RecipeDetailPage
+            key={targetRecipe.id}
+            recipe={targetRecipe}
+            liked={likedRecipeIds.has(targetRecipe.id)}
+            onToggleLike={toggleLike}
+            onEditRecipe={handleEditRecipe}
+            onDeleteRecipe={handleDeleteRecipe}
+            onBackHome={() => navigate("/")}
+          />
+        );
+
+      case "create-recipe":
+        if (!user) {
+          return null;
+        }
+        return (
+          <RecipeFormPage
+            key="create"
+            mode="create"
+            onSaved={(recipeId) => navigate(getRecipePath(recipeId), { replace: true })}
+            onCancel={() => navigate("/")}
+          />
+        );
+
+      case "edit-recipe":
+        if (!user) {
+          return null;
+        }
+        if (!targetRecipe) {
+          return <NotFoundPage />;
+        }
+        if (targetRecipe.authorId !== user.id) {
+          return null;
+        }
+        return (
+          <RecipeFormPage
+            key={targetRecipe.id}
+            mode="edit"
+            initialRecipe={targetRecipe}
+            onSaved={(recipeId) => navigate(getRecipePath(recipeId), { replace: true })}
+            onCancel={() => handleSelectRecipe(targetRecipe.id)}
+          />
+        );
+
+      case "profile":
+        if (!user) {
+          return null;
+        }
+        return (
+          <ProfilePage
+            onSelectRecipe={handleSelectRecipe}
+            onShareRecipe={() => navigate("/recipes/new")}
+            onBackHome={() => navigate("/")}
+          />
+        );
+
+      case "login":
+        if (user) {
+          return null;
+        }
+        return <LoginPage />;
+
+      case "register":
+        if (user) {
+          return null;
+        }
+        return <RegisterPage />;
+
+      case "privacy":
+        return <PrivacyPage onBackHome={() => navigate("/")} />;
+
+      case "terms":
+        return <TermsPage onBackHome={() => navigate("/")} />;
+
+      case "not-found":
+        return <NotFoundPage />;
     }
   }
 
   return (
-    <>
-      <AppShell header={{ height: 64 }} padding={0}>
-        <AppShell.Header
-          style={{
-            backgroundColor: "var(--bistro-surface)",
-            borderBlockEnd: "var(--bistro-header-border)",
-          }}
-        >
-          <Container
-            size="lg"
-            h="100%"
-            px={{ base: "xs", sm: "md" }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "0.5rem",
-            }}
-          >
-            <Group gap="sm" wrap="nowrap">
-              <UnstyledButton
-                onClick={handleGoHome}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.375rem",
-                  color: "var(--mantine-primary-color-filled)",
-                }}
-              >
-                <BrandIcon />
-                <Text fw={800} size="lg">
-                  {t("app.name")}
-                </Text>
-              </UnstyledButton>
+    <AppShell header={{ height: 64 }} padding={0}>
+      <AppHeader />
 
-              <Button
-                variant={page === "home" || page === "recipe" ? "light" : "subtle"}
-                size="xs"
-                visibleFrom="sm"
-                onClick={handleGoHome}
-              >
-                {t("nav.home")}
-              </Button>
-            </Group>
-
-            <Group gap={6} wrap="nowrap">
-              <Button size="xs" variant="filled" visibleFrom="sm" onClick={handleShareClick}>
-                {t("nav.shareRecipe")}
-              </Button>
-
-              <ActionIcon
-                variant="filled"
-                color="honey"
-                size="md"
-                radius="xl"
-                hiddenFrom="sm"
-                aria-label={t("recipeForm.createTitle")}
-                onClick={handleShareClick}
-              >
-                <PlusIcon />
-              </ActionIcon>
-
-              <ActionIcon
-                variant="default"
-                size="md"
-                radius="md"
-                aria-label={isDark ? t("nav.switchToLight") : t("nav.switchToDark")}
-                onClick={handleToggleColorScheme}
-              >
-                {isDark ? <SunIcon /> : <MoonIcon />}
-              </ActionIcon>
-
-              <Group
-                gap={2}
-                wrap="nowrap"
-                visibleFrom="sm"
-                role="group"
-                aria-label={t("nav.languageLabel")}
-              >
-                {SUPPORTED_LANGUAGES.map((lang) => {
-                  const isActive = activeLanguage === lang;
-                  return (
-                    <Button
-                      key={lang}
-                      size="compact-xs"
-                      variant={isActive ? "filled" : "subtle"}
-                      aria-pressed={isActive}
-                      onClick={() => handleLanguageChange(lang)}
-                    >
-                      {LANGUAGE_LABELS[lang]}
-                    </Button>
-                  );
-                })}
-              </Group>
-
-              <Menu position="bottom-end" width={150}>
-                <Menu.Target>
-                  <Button
-                    size="compact-sm"
-                    variant="default"
-                    hiddenFrom="sm"
-                    px="xs"
-                    aria-label={t("nav.languageLabel")}
-                  >
-                    {LANGUAGE_LABELS[activeLanguage]}
-                  </Button>
-                </Menu.Target>
-                <Menu.Dropdown>
-                  {SUPPORTED_LANGUAGES.map((lang) => {
-                    const isActive = activeLanguage === lang;
-                    return (
-                      <Menu.Item
-                        key={lang}
-                        fw={isActive ? 700 : 400}
-                        c={isActive ? "honey" : undefined}
-                        onClick={() => handleLanguageChange(lang)}
-                      >
-                        <Group justify="space-between" gap="xs" wrap="nowrap">
-                          <span>{LANGUAGE_NAMES[lang]}</span>
-                          <Text component="span" size="xs" c={isActive ? "honey" : "dimmed"}>
-                            {LANGUAGE_LABELS[lang]}
-                          </Text>
-                        </Group>
-                      </Menu.Item>
-                    );
-                  })}
-                </Menu.Dropdown>
-              </Menu>
-
-              {user ? (
-                <Menu position="bottom-end" width={220}>
-                  <Menu.Target>
-                    <UnstyledButton
-                      aria-label={t("nav.accountMenu")}
-                      style={{
-                        borderRadius: "9999px",
-                        display: "flex",
-                        alignItems: "center",
-                      }}
-                    >
-                      <Indicator
-                        color="sage"
-                        size={9}
-                        offset={3}
-                        position="bottom-end"
-                        withBorder
-                        disabled={!user.isOnline}
-                      >
-                        <Avatar
-                          src={user.avatarUrl}
-                          alt={user.displayName}
-                          size={32}
-                          radius="xl"
-                          color="honey"
-                        >
-                          {getUserInitials(user.displayName)}
-                        </Avatar>
-                      </Indicator>
-                    </UnstyledButton>
-                  </Menu.Target>
-
-                  <Menu.Dropdown>
-                    <Box style={{ paddingInline: "0.75rem", paddingBlock: "0.5rem" }}>
-                      <Text size="sm" fw={600} truncate>
-                        {user.displayName}
-                      </Text>
-                      <Text size="xs" c="dimmed" truncate>
-                        @{user.username}
-                      </Text>
-                    </Box>
-
-                    <Menu.Divider />
-
-                    <Menu.Item leftSection={<UserIcon />} onClick={handleOpenProfile}>
-                      {t("nav.profile")}
-                    </Menu.Item>
-
-                    <Menu.Item
-                      color="red"
-                      leftSection={<LogoutIcon />}
-                      onClick={() => void handleLogout()}
-                    >
-                      {t("nav.logOut")}
-                    </Menu.Item>
-                  </Menu.Dropdown>
-                </Menu>
-              ) : (
-                <>
-                  <Button
-                    size="xs"
-                    variant={page === "login" || page === "register" ? "light" : "default"}
-                    visibleFrom="sm"
-                    onClick={() => handleOpenLogin(false)}
-                  >
-                    {t("nav.logIn")}
-                  </Button>
-
-                  <ActionIcon
-                    variant={page === "login" || page === "register" ? "light" : "default"}
-                    size="md"
-                    radius="md"
-                    hiddenFrom="sm"
-                    aria-label={t("nav.logIn")}
-                    onClick={() => handleOpenLogin(false)}
-                  >
-                    <UserIcon />
-                  </ActionIcon>
-                </>
-              )}
-            </Group>
-          </Container>
-        </AppShell.Header>
-
-        <AppShell.Main
-          style={{
-            backgroundColor: "var(--mantine-color-body)",
-            minHeight: "100dvh",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <Box style={{ flex: 1, paddingBlock: "0.75rem" }}>
-            {page === "home" && <HomePage onSelectRecipe={handleSelectRecipe} />}
-            {page === "recipe" &&
-              (selectedRecipe ? (
-                <RecipeDetailPage
-                  key={selectedRecipe.id}
-                  recipe={selectedRecipe}
-                  liked={likedRecipeIds.has(selectedRecipe.id)}
-                  onToggleLike={toggleLike}
-                  onEditRecipe={handleEditRecipe}
-                  onDeleteRecipe={handleDeleteRecipe}
-                  onBackHome={handleGoHome}
-                />
-              ) : (
-                <HomePage onSelectRecipe={handleSelectRecipe} />
-              ))}
-            {page === "create-recipe" &&
-              (user ? (
-                <RecipeFormPage
-                  key="create"
-                  mode="create"
-                  onSaved={handleRecipeSaved}
-                  onCancel={handleGoHome}
-                />
-              ) : (
-                <LoginPage
-                  onSuccess={() => setPage("create-recipe")}
-                  onSwitchToRegister={handleOpenRegister}
-                  onBackHome={handleGoHome}
-                  showSharePrompt
-                />
-              ))}
-            {page === "edit-recipe" &&
-              (editableRecipe ? (
-                <RecipeFormPage
-                  key={editableRecipe.id}
-                  mode="edit"
-                  initialRecipe={editableRecipe}
-                  onSaved={handleRecipeSaved}
-                  onCancel={() => handleSelectRecipe(editableRecipe.id)}
-                />
-              ) : (
-                <HomePage onSelectRecipe={handleSelectRecipe} />
-              ))}
-            {page === "profile" &&
-              (user ? (
-                <ProfilePage
-                  onSelectRecipe={handleSelectRecipe}
-                  onShareRecipe={handleShareClick}
-                  onBackHome={handleGoHome}
-                />
-              ) : (
-                <HomePage onSelectRecipe={handleSelectRecipe} />
-              ))}
-            {page === "login" && (
-              <LoginPage
-                onSuccess={handleGoHome}
-                onSwitchToRegister={handleOpenRegister}
-                onBackHome={handleGoHome}
-                showSharePrompt={loginSharePrompt}
-              />
-            )}
-            {page === "register" && (
-              <RegisterPage
-                onSuccess={handleGoHome}
-                onSwitchToLogin={() => handleOpenLogin(false)}
-                onBackHome={handleGoHome}
-              />
-            )}
-            {page === "privacy" && <PrivacyPage onBackHome={handleGoHome} />}
-            {page === "terms" && <TermsPage onBackHome={handleGoHome} />}
-          </Box>
-
-          <Box
-            component="footer"
-            style={{
-              backgroundColor: "var(--bistro-surface)",
-              borderBlockStart: "var(--bistro-header-border)",
-              paddingBlock: "0.875rem",
-            }}
-          >
-            <Container
-              size="lg"
-              px={{ base: "xs", sm: "md" }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-                gap: "0.5rem",
-              }}
-            >
-              <Text size="xs" c="dimmed">
-                {t("footer.copyright", { year: 2026 })}
-              </Text>
-
-              <Group gap="md" wrap="wrap">
-                <Anchor
-                  component="button"
-                  type="button"
-                  size="xs"
-                  c={page === "privacy" ? "honey" : "dimmed"}
-                  fw={page === "privacy" ? 600 : 400}
-                  onClick={() => setPage("privacy")}
-                >
-                  {t("nav.privacy")}
-                </Anchor>
-                <Anchor
-                  component="button"
-                  type="button"
-                  size="xs"
-                  c={page === "terms" ? "honey" : "dimmed"}
-                  fw={page === "terms" ? 600 : 400}
-                  onClick={() => setPage("terms")}
-                >
-                  {t("nav.terms")}
-                </Anchor>
-                <ApiHealthBadge />
-              </Group>
-            </Container>
-          </Box>
-        </AppShell.Main>
-      </AppShell>
-    </>
+      <AppShell.Main
+        style={{
+          backgroundColor: "var(--mantine-color-body)",
+          minHeight: "100dvh",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <Box style={{ flex: 1, paddingBlock: "0.75rem" }}>{renderPage()}</Box>
+        <AppFooter />
+      </AppShell.Main>
+    </AppShell>
   );
 }
 
 export function App() {
   return (
-    <AuthProvider>
-      <RecipesProvider>
-        <FriendsProvider>
-          <AppContent />
-        </FriendsProvider>
-      </RecipesProvider>
-    </AuthProvider>
+    <RouterProvider>
+      <AuthProvider>
+        <RecipesProvider>
+          <FriendsProvider>
+            <AppContent />
+          </FriendsProvider>
+        </RecipesProvider>
+      </AuthProvider>
+    </RouterProvider>
   );
 }

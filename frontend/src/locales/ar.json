@@ -111,6 +111,8 @@
     "register": {
       "title": "انضم إلى المطبخ",
       "subtitle": "أنشئ حسابك على FeedMe لنشر وصفاتك والتواصل مع محبي الطبخ المنزلي.",
+      "acceptTerms": "أوافق على <terms>شروط الاستخدام</terms> و<privacy>سياسة الخصوصية</privacy>",
+      "oauth42ConsentNotice": "بالمتابعة عبر 42، فإنك توافق على <terms>شروط الاستخدام</terms> و<privacy>سياسة الخصوصية</privacy>.",
       "submit": "إنشاء حساب",
       "hasAccount": "لديك حساب بالفعل؟",
       "switchToLogin": "تسجيل الدخول"
@@ -126,7 +128,8 @@
       "passwordLetter": "يجب أن تحتوي كلمة المرور على حرف واحد على الأقل.",
       "passwordNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل.",
       "confirmPasswordRequired": "يرجى تأكيد كلمة المرور.",
-      "confirmPasswordMatch": "كلمتا المرور غير متطابقتين."
+      "confirmPasswordMatch": "كلمتا المرور غير متطابقتين.",
+      "acceptTermsRequired": "يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة."
     },
     "errors": {
       "loginFailed": "تعذّر تسجيل الدخول. يرجى التحقق من بياناتك والمحاولة مجدداً.",
@@ -416,6 +419,11 @@
         }
       }
     }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة أو الوصفة التي تبحث عنها غير موجودة أو ربما تم نقلها."
   },
   "footer": {
     "copyright": "© {{year}} FeedMe",

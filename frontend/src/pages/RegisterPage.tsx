@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   Card,
+  Checkbox,
   Divider,
   Group,
   PasswordInput,
@@ -13,45 +14,47 @@ import {
   Title,
 } from "@mantine/core";
 import { useState } from "react";
-import type { FormEvent } from "react";
-import { useTranslation } from "react-i18next";
+import type { FormEvent, MouseEvent } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { FortyTwoMark } from "../components/FortyTwoMark.tsx";
 import { useAuth } from "../context/AuthContext.tsx";
+import { useRouter } from "../router/RouterContext.tsx";
 import { createRegisterSchema, extractFieldErrors } from "../schemas/authSchemas.ts";
 import type { RegisterFormValues } from "../schemas/authSchemas.ts";
-
-interface RegisterPageProps {
-  onSuccess: () => void;
-  onSwitchToLogin: () => void;
-  onBackHome: () => void;
-}
+import { sanitizeInternalRedirect } from "../utils/security.ts";
 
 const REGISTER_FIELDS = [
   "username",
   "email",
   "password",
   "confirmPassword",
+  "acceptTerms",
 ] as const satisfies readonly (keyof RegisterFormValues)[];
 
 type SubmittingMode = "credentials" | "42" | null;
 type RegisterFieldErrors = Partial<Record<keyof RegisterFormValues, string>>;
 
-export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: RegisterPageProps) {
+export function RegisterPage() {
   const { t } = useTranslation();
   const { register, loginWith42 } = useAuth();
+  const { searchParams, handleLinkClick } = useRouter();
   const [values, setValues] = useState<RegisterFormValues>({
     username: "",
     email: "",
     password: "",
     confirmPassword: "",
+    acceptTerms: false,
   });
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submittingMode, setSubmittingMode] = useState<SubmittingMode>(null);
 
   const isBusy = submittingMode !== null;
+  const safeNext = sanitizeInternalRedirect(searchParams.get("next"));
+  const loginHref =
+    safeNext === "/" ? "/login" : `/login?${new URLSearchParams({ next: safeNext }).toString()}`;
 
-  function updateField(field: keyof RegisterFormValues, value: string) {
+  function updateField(field: Exclude<keyof RegisterFormValues, "acceptTerms">, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (fieldErrors[field]) {
       setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -59,6 +62,24 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
     if (formError) {
       setFormError(null);
     }
+  }
+
+  function updateAcceptTerms(accepted: boolean) {
+    setValues((prev) => ({ ...prev, acceptTerms: accepted }));
+    if (fieldErrors.acceptTerms) {
+      setFieldErrors((prev) => ({ ...prev, acceptTerms: undefined }));
+    }
+    if (formError) {
+      setFormError(null);
+    }
+  }
+
+  function handleSafeLinkClick(event: MouseEvent<HTMLAnchorElement>, target: string) {
+    if (isBusy) {
+      event.preventDefault();
+      return;
+    }
+    handleLinkClick(event, target);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -81,7 +102,6 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
         email: parsed.data.email,
         password: parsed.data.password,
       });
-      onSuccess();
     } catch {
       setFormError(t("auth.errors.registerFailed"));
     } finally {
@@ -96,7 +116,6 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
     setSubmittingMode("42");
     try {
       await loginWith42();
-      onSuccess();
     } catch {
       setFormError(t("auth.errors.oauth42Failed"));
     } finally {
@@ -115,7 +134,13 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
     >
       <Stack gap="md">
         <div>
-          <Button variant="subtle" size="sm" onClick={onBackHome} disabled={isBusy}>
+          <Button
+            component="a"
+            href="/"
+            variant="subtle"
+            size="sm"
+            onClick={(event) => handleSafeLinkClick(event, "/")}
+          >
             {t("nav.backHome")}
           </Button>
         </div>
@@ -140,6 +165,7 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
             <form onSubmit={(event) => void handleSubmit(event)} noValidate>
               <Stack gap="md">
                 <TextInput
+                  name="username"
                   label={t("auth.fields.usernameLabel")}
                   placeholder={t("auth.fields.usernamePlaceholder")}
                   autoComplete="username"
@@ -151,6 +177,7 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
                 />
 
                 <TextInput
+                  name="email"
                   label={t("auth.fields.emailLabel")}
                   placeholder={t("auth.fields.emailPlaceholder")}
                   type="email"
@@ -163,6 +190,7 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
                 />
 
                 <PasswordInput
+                  name="password"
                   label={t("auth.fields.passwordLabel")}
                   placeholder={t("auth.fields.passwordPlaceholder")}
                   description={t("auth.fields.passwordHint")}
@@ -178,6 +206,7 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
                 />
 
                 <PasswordInput
+                  name="confirmPassword"
                   label={t("auth.fields.confirmPasswordLabel")}
                   placeholder={t("auth.fields.confirmPasswordPlaceholder")}
                   autoComplete="new-password"
@@ -189,6 +218,42 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
                     "aria-label": t("auth.togglePasswordVisibility"),
                   }}
                   required
+                />
+
+                <Checkbox
+                  name="acceptTerms"
+                  checked={values.acceptTerms}
+                  onChange={(event) => updateAcceptTerms(event.currentTarget.checked)}
+                  error={fieldErrors.acceptTerms}
+                  disabled={isBusy}
+                  label={
+                    <Trans
+                      t={t}
+                      i18nKey="auth.register.acceptTerms"
+                      components={{
+                        terms: (
+                          <Anchor
+                            href="/terms"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            size="sm"
+                            fw={600}
+                            onClick={(event) => event.stopPropagation()}
+                          />
+                        ),
+                        privacy: (
+                          <Anchor
+                            href="/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            size="sm"
+                            fw={600}
+                            onClick={(event) => event.stopPropagation()}
+                          />
+                        ),
+                      }}
+                    />
+                  }
                 />
 
                 <Button
@@ -205,30 +270,57 @@ export function RegisterPage({ onSuccess, onSwitchToLogin, onBackHome }: Registe
 
             <Divider label={t("auth.orDivider")} labelPosition="center" />
 
-            <Button
-              type="button"
-              variant="default"
-              fullWidth
-              size="md"
-              leftSection={<FortyTwoMark />}
-              loading={submittingMode === "42"}
-              disabled={isBusy && submittingMode !== "42"}
-              onClick={() => void handle42Login()}
-            >
-              {t("auth.continueWith42")}
-            </Button>
+            <Stack gap="xs">
+              <Button
+                type="button"
+                variant="default"
+                fullWidth
+                size="md"
+                leftSection={<FortyTwoMark />}
+                loading={submittingMode === "42"}
+                disabled={isBusy && submittingMode !== "42"}
+                onClick={() => void handle42Login()}
+              >
+                {t("auth.continueWith42")}
+              </Button>
+
+              <Text size="xs" c="dimmed" ta="center">
+                <Trans
+                  t={t}
+                  i18nKey="auth.register.oauth42ConsentNotice"
+                  components={{
+                    terms: (
+                      <Anchor
+                        href="/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="xs"
+                        fw={600}
+                      />
+                    ),
+                    privacy: (
+                      <Anchor
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="xs"
+                        fw={600}
+                      />
+                    ),
+                  }}
+                />
+              </Text>
+            </Stack>
 
             <Group justify="center" gap={6}>
               <Text size="sm" c="dimmed">
                 {t("auth.register.hasAccount")}
               </Text>
               <Anchor
-                component="button"
-                type="button"
+                href={loginHref}
                 size="sm"
                 fw={600}
-                onClick={onSwitchToLogin}
-                disabled={isBusy}
+                onClick={(event) => handleSafeLinkClick(event, loginHref)}
               >
                 {t("auth.register.switchToLogin")}
               </Anchor>

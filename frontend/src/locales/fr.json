@@ -111,6 +111,8 @@
     "register": {
       "title": "Rejoignez la cuisine",
       "subtitle": "Créez votre compte FeedMe pour publier vos recettes et échanger avec d'autres passionnés.",
+      "acceptTerms": "J'accepte les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>",
+      "oauth42ConsentNotice": "En continuant avec 42, vous acceptez nos <terms>Conditions d'utilisation</terms> et notre <privacy>Politique de confidentialité</privacy>.",
       "submit": "Créer un compte",
       "hasAccount": "Vous avez déjà un compte ?",
       "switchToLogin": "Se connecter"
@@ -126,7 +128,8 @@
       "passwordLetter": "Le mot de passe doit contenir au moins une lettre.",
       "passwordNumber": "Le mot de passe doit contenir au moins un chiffre.",
       "confirmPasswordRequired": "Veuillez confirmer votre mot de passe.",
-      "confirmPasswordMatch": "Les mots de passe ne correspondent pas."
+      "confirmPasswordMatch": "Les mots de passe ne correspondent pas.",
+      "acceptTermsRequired": "Veuillez accepter les Conditions d'utilisation et la Politique de confidentialité pour continuer."
     },
     "errors": {
       "loginFailed": "Impossible de vous connecter. Vérifiez vos identifiants et réessayez.",
@@ -416,6 +419,11 @@
         }
       }
     }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "Page introuvable",
+    "description": "La page ou la recette que vous recherchez n'existe pas ou a peut-être été déplacée."
   },
   "footer": {
     "copyright": "© {{year}} FeedMe",

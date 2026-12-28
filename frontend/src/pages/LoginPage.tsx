@@ -13,32 +13,23 @@ import {
   Title,
 } from "@mantine/core";
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { FortyTwoMark } from "../components/FortyTwoMark.tsx";
 import { useAuth } from "../context/AuthContext.tsx";
+import { useRouter } from "../router/RouterContext.tsx";
 import { createLoginSchema, extractFieldErrors } from "../schemas/authSchemas.ts";
 import type { LoginFormValues } from "../schemas/authSchemas.ts";
-
-interface LoginPageProps {
-  onSuccess: () => void;
-  onSwitchToRegister: () => void;
-  onBackHome: () => void;
-  showSharePrompt?: boolean;
-}
+import { sanitizeInternalRedirect } from "../utils/security.ts";
 
 const LOGIN_FIELDS = ["email", "password"] as const satisfies readonly (keyof LoginFormValues)[];
 
 type SubmittingMode = "credentials" | "42" | null;
 
-export function LoginPage({
-  onSuccess,
-  onSwitchToRegister,
-  onBackHome,
-  showSharePrompt = false,
-}: LoginPageProps) {
+export function LoginPage() {
   const { t } = useTranslation();
   const { login, loginWith42 } = useAuth();
+  const { searchParams, handleLinkClick } = useRouter();
   const [values, setValues] = useState<LoginFormValues>({ email: "", password: "" });
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof LoginFormValues, string>>>(
     {},
@@ -47,6 +38,12 @@ export function LoginPage({
   const [submittingMode, setSubmittingMode] = useState<SubmittingMode>(null);
 
   const isBusy = submittingMode !== null;
+  const safeNext = sanitizeInternalRedirect(searchParams.get("next"));
+  const showSharePrompt = safeNext === "/recipes/new";
+  const registerHref =
+    safeNext === "/"
+      ? "/register"
+      : `/register?${new URLSearchParams({ next: safeNext }).toString()}`;
 
   function updateField(field: keyof LoginFormValues, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -56,6 +53,14 @@ export function LoginPage({
     if (formError) {
       setFormError(null);
     }
+  }
+
+  function handleSafeLinkClick(event: MouseEvent<HTMLAnchorElement>, target: string) {
+    if (isBusy) {
+      event.preventDefault();
+      return;
+    }
+    handleLinkClick(event, target);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -74,7 +79,6 @@ export function LoginPage({
     setSubmittingMode("credentials");
     try {
       await login(parsed.data);
-      onSuccess();
     } catch {
       setFormError(t("auth.errors.loginFailed"));
     } finally {
@@ -89,7 +93,6 @@ export function LoginPage({
     setSubmittingMode("42");
     try {
       await loginWith42();
-      onSuccess();
     } catch {
       setFormError(t("auth.errors.oauth42Failed"));
     } finally {
@@ -108,7 +111,13 @@ export function LoginPage({
     >
       <Stack gap="md">
         <div>
-          <Button variant="subtle" size="sm" onClick={onBackHome} disabled={isBusy}>
+          <Button
+            component="a"
+            href="/"
+            variant="subtle"
+            size="sm"
+            onClick={(event) => handleSafeLinkClick(event, "/")}
+          >
             {t("nav.backHome")}
           </Button>
         </div>
@@ -139,6 +148,7 @@ export function LoginPage({
             <form onSubmit={(event) => void handleSubmit(event)} noValidate>
               <Stack gap="md">
                 <TextInput
+                  name="email"
                   label={t("auth.fields.emailLabel")}
                   placeholder={t("auth.fields.emailPlaceholder")}
                   type="email"
@@ -151,6 +161,7 @@ export function LoginPage({
                 />
 
                 <PasswordInput
+                  name="password"
                   label={t("auth.fields.passwordLabel")}
                   placeholder={t("auth.fields.passwordPlaceholder")}
                   autoComplete="current-password"
@@ -196,12 +207,10 @@ export function LoginPage({
                 {t("auth.login.noAccount")}
               </Text>
               <Anchor
-                component="button"
-                type="button"
+                href={registerHref}
                 size="sm"
                 fw={600}
-                onClick={onSwitchToRegister}
-                disabled={isBusy}
+                onClick={(event) => handleSafeLinkClick(event, registerHref)}
               >
                 {t("auth.login.switchToRegister")}
               </Anchor>
